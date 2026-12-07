@@ -1,0 +1,3066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mechanical Properties of Solids | Class 11 NCERT Interactive eBook</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Smooth scrolling and custom utility styles */
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    /* Hide scrollbar for horizontal tab bar while keeping scrollable */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Clean math fraction styling for crisp offline/online rendering */
+    .math-eq {
+      font-family: 'JetBrains Mono', monospace;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      vertical-align: middle;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2rem;
+      line-height: 1.15;
+    }
+    .frac .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.3rem 0.1rem;
+      text-align: center;
+    }
+    .frac .den {
+      padding: 0.1rem 0.3rem 0;
+      text-align: center;
+    }
+
+    /* Custom range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #4f46e5;
+      cursor: pointer;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.4);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Tab transition animation */
+    .tab-panel {
+      display: none;
+      animation: fadeSlideIn 0.3s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive simulation canvas */
+    .sim-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 0.75rem;
+    }
+
+    /* Smooth theme transition */
+    body, nav, footer, .bg-white, .bg-slate-50, .bg-slate-100 {
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* =====================================================================
+     * DARK THEME OVERRIDES (Triggered via html.dark class)
+     * ===================================================================== */
+    html.dark body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+    html.dark nav {
+      background-color: rgba(15, 23, 42, 0.92) !important;
+      border-color: #1e293b !important;
+    }
+    html.dark footer {
+      background-color: #0f172a !important;
+      border-color: #1e293b !important;
+    }
+    html.dark .bg-white {
+      background-color: #111827 !important;
+    }
+    html.dark .bg-slate-50 {
+      background-color: #1e293b !important;
+    }
+    html.dark .bg-slate-50 .bg-white,
+    html.dark .bg-slate-50 select.bg-white,
+    html.dark .bg-slate-50 button.bg-white {
+      background-color: #0f172a !important;
+    }
+    html.dark .bg-slate-100 {
+      background-color: #1e293b !important;
+    }
+    html.dark .border-slate-100,
+    html.dark .border-slate-200,
+    html.dark .border-slate-200\/80,
+    html.dark .border-slate-300 {
+      border-color: #334155 !important;
+    }
+    html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]),
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #1e293b !important;
+    }
+
+    /* Dark Mode Typography */
+    html.dark .text-slate-900,
+    html.dark .text-slate-800 {
+      color: #f8fafc !important;
+    }
+    html.dark .text-slate-700 {
+      color: #e2e8f0 !important;
+    }
+    html.dark .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    html.dark .text-slate-500,
+    html.dark .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+
+    /* Dark Mode Accent & Semantic Texts */
+    html.dark .text-indigo-700,
+    html.dark .text-indigo-600,
+    html.dark .text-indigo-800,
+    html.dark .text-indigo-900 {
+      color: #a5b4fc !important;
+    }
+    html.dark .text-blue-700,
+    html.dark .text-blue-800 {
+      color: #93c5fd !important;
+    }
+    html.dark .text-emerald-700,
+    html.dark .text-emerald-600,
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-900,
+    html.dark .text-emerald-950 {
+      color: #6ee7b7 !important;
+    }
+    html.dark .text-teal-600 {
+      color: #5eead4 !important;
+    }
+    html.dark .text-cyan-700,
+    html.dark .text-cyan-800,
+    html.dark .text-cyan-950 {
+      color: #67e8f9 !important;
+    }
+    html.dark .text-violet-700,
+    html.dark .text-violet-900,
+    html.dark .text-violet-950 {
+      color: #c4b5fd !important;
+    }
+    html.dark .text-rose-700,
+    html.dark .text-rose-600,
+    html.dark .text-rose-800,
+    html.dark .text-rose-950 {
+      color: #fda4af !important;
+    }
+    html.dark .text-amber-700,
+    html.dark .text-amber-800,
+    html.dark .text-amber-950,
+    html.dark .text-orange-600 {
+      color: #fcd34d !important;
+    }
+
+    /* Dark Mode Soft Tinted Surfaces & Callouts */
+    html.dark .bg-indigo-50,
+    html.dark .bg-indigo-100 {
+      background-color: rgba(79, 70, 229, 0.2) !important;
+    }
+    html.dark .bg-blue-50,
+    html.dark .bg-blue-50\/40,
+    html.dark .bg-blue-100 {
+      background-color: rgba(37, 99, 235, 0.2) !important;
+    }
+    html.dark .bg-emerald-50,
+    html.dark .bg-emerald-50\/50,
+    html.dark .bg-emerald-100 {
+      background-color: rgba(16, 185, 129, 0.16) !important;
+    }
+    html.dark .bg-cyan-50,
+    html.dark .bg-cyan-100 {
+      background-color: rgba(6, 182, 212, 0.18) !important;
+    }
+    html.dark .bg-violet-50,
+    html.dark .bg-violet-100 {
+      background-color: rgba(124, 58, 237, 0.2) !important;
+    }
+    html.dark .bg-rose-50,
+    html.dark .bg-rose-100 {
+      background-color: rgba(225, 29, 72, 0.18) !important;
+    }
+    html.dark .bg-amber-50,
+    html.dark .bg-amber-100 {
+      background-color: rgba(245, 158, 11, 0.18) !important;
+    }
+    html.dark .from-cyan-50.to-indigo-50 {
+      background-image: linear-gradient(to right, rgba(8, 145, 178, 0.18), rgba(79, 70, 229, 0.22)) !important;
+    }
+
+    /* Dark Mode Accent Borders */
+    html.dark .border-indigo-100,
+    html.dark .border-indigo-200,
+    html.dark .border-indigo-200\/80 {
+      border-color: rgba(129, 140, 248, 0.32) !important;
+    }
+    html.dark .border-blue-200\/80 {
+      border-color: rgba(96, 165, 250, 0.32) !important;
+    }
+    html.dark .border-emerald-200,
+    html.dark .border-emerald-200\/80 {
+      border-color: rgba(52, 211, 153, 0.32) !important;
+    }
+    html.dark .border-cyan-100,
+    html.dark .border-cyan-200,
+    html.dark .border-cyan-200\/70,
+    html.dark .border-cyan-200\/80 {
+      border-color: rgba(34, 211, 238, 0.32) !important;
+    }
+    html.dark .border-violet-200,
+    html.dark .border-violet-200\/80 {
+      border-color: rgba(167, 139, 250, 0.32) !important;
+    }
+    html.dark .border-rose-200,
+    html.dark .border-rose-200\/80,
+    html.dark .border-rose-300 {
+      border-color: rgba(251, 113, 133, 0.35) !important;
+    }
+    html.dark .border-amber-100,
+    html.dark .border-amber-200,
+    html.dark .border-amber-200\/80 {
+      border-color: rgba(251, 191, 36, 0.35) !important;
+    }
+
+    /* Preserve crisp textbook readability for Static SVG Diagrams in Dark Mode */
+    html.dark svg.bg-slate-50,
+    html.dark svg.bg-sky-50\/70 {
+      background-color: #e2e8f0 !important;
+      border-color: #475569 !important;
+    }
+
+    /* Dark Mode Controls, Tabs & Hover States */
+    html.dark input[type="range"] {
+      background: #334155;
+    }
+    html.dark input[type="range"]::-webkit-slider-thumb {
+      border-color: #0f172a;
+    }
+    html.dark .tab-btn:not(.active):hover {
+      background-color: #1e293b !important;
+      color: #f8fafc !important;
+    }
+    html.dark .quiz-opt:not(:disabled):hover {
+      background-color: rgba(79, 70, 229, 0.22) !important;
+      border-color: #818cf8 !important;
+    }
+    html.dark tr:hover {
+      background-color: rgba(51, 65, 85, 0.45) !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ===================================================================== -->
+  <!-- TOP HERO HEADER & CREDIT BANNER                                       -->
+  <!-- ===================================================================== -->
+  <header class="bg-gradient-to-r from-indigo-950 via-indigo-900 to-violet-900 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-500 flex items-center justify-center shadow-lg shrink-0">
+            <!-- Physics Atom/Spring Icon -->
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 18h16M7 6l5 4-5 4 5 4M17 6l-5 4 5 4-5 4" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-cyan-400/20 text-cyan-200 border border-cyan-400/30 rounded-full">
+                NCERT Class 11 Physics • Chapter 8
+              </span>
+              <span class="px-2.5 py-0.5 text-xs font-semibold bg-white/10 text-indigo-100 rounded-full">
+        <!-- Author Credit, Theme Toggle & Sound Toggle -->
+        <div class="flex items-center justify-between md:justify-end gap-3">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2 flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-400 to-orange-500 flex items-center justify-center font-display font-extrabold text-sm text-white shadow">
+              HM
+            </div>
+            <div class="leading-tight">
+              <p class="text-[11px] uppercase tracking-wider text-indigo-200 font-semibold">Created by</p>
+              <p class="text-sm font-bold text-white">Hrishikesh M <span class="text-cyan-300 font-medium">(PGT Physics)</span></p>
+            </div>
+          </div>
+
+          <!-- Light / Dark Theme Toggle Switch -->
+          <button id="themeToggleBtn" type="button" role="switch" aria-checked="false" aria-label="Toggle Light and Dark Theme" title="Switch Light / Dark Theme" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition cursor-pointer shrink-0">
+            <span class="text-xs leading-none select-none" aria-hidden="true">☀️</span>
+            <span id="themeToggleTrack" class="relative inline-flex items-center w-10 h-5 rounded-full bg-indigo-950/70 border border-white/25 transition-colors">
+              <span id="themeToggleKnob" class="inline-block w-3.5 h-3.5 rounded-full bg-amber-300 shadow transform translate-x-0.5 transition-transform duration-200"></span>
+            </span>
+            <span class="text-xs leading-none select-none" aria-hidden="true">🌙</span>
+          </button>
+
+          <button id="soundToggleBtn" title="Toggle Quiz Sound Effects" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition text-white" aria-label="Toggle Sound">
+            <svg id="soundOnIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+            <svg id="soundOffIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY MODULE TAB NAVIGATION                                          -->
+  <!-- ===================================================================== -->
+  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div id="tabBar" class="flex items-center gap-1.5 py-2.5 overflow-x-auto no-scrollbar" role="tablist">
+        <!-- Tabs injected/styled cleanly -->
+        <button data-tab="tab-moduli" class="tab-btn active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm">
+          <span>1.</span> Elastic Moduli
+        </button>
+        <button data-tab="tab-young" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <span>2.</span> Young's Modulus (Y)
+        </button>
+        <button data-tab="tab-shear" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <span>3.</span> Shear Modulus (G)
+        </button>
+        <button data-tab="tab-bulk" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <span>4.</span> Bulk Modulus (B)
+        </button>
+        <button data-tab="tab-poisson" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <span>5.</span> Poisson's Ratio
+        </button>
+        <button data-tab="tab-energy" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <span>6.</span> Elastic Energy
+        </button>
+        <button data-tab="tab-apps" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <span>7.</span> Applications
+        </button>
+        <button data-tab="tab-practice" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <span>8.</span> Practice Q&amp;A
+        </button>
+        <button data-tab="tab-quiz" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200">
+          <span>🏆</span> Quiz Arena
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER                                                -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: ELASTIC MODULI (MODULUS OF ELASTICITY)                       -->
+    <!-- =================================================================== -->
+    <section id="tab-moduli" class="tab-panel active space-y-6">
+      <!-- Topic Banner -->
+      <div class="bg-gradient-to-br from-indigo-600 to-blue-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider mb-2">NCERT Section 8.3 &amp; 8.5</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Elastic Moduli &amp; Modulus of Elasticity</h2>
+            <p class="text-indigo-100 mt-2 text-sm sm:text-base leading-relaxed">
+              Within the proportional limit (region OA of the stress-strain curve), stress is directly proportional to strain. The ratio of stress to strain is a characteristic property of the material called the <strong>Modulus of Elasticity (k)</strong>.
+            </p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 shrink-0 text-center">
+            <p class="text-xs uppercase tracking-wider text-indigo-200 font-semibold mb-1">Hooke's Law</p>
+            <div class="math-eq text-lg sm:text-xl font-bold text-white justify-center">
+              <span>Modulus (k) =</span>
+              <span class="frac"><span class="num">Stress</span><span class="den">Strain</span></span>
+            </div>
+            <p class="text-xs text-cyan-200 mt-1.5">SI Unit: N m<sup>-2</sup> or Pascal (Pa) • Dim: [ML<sup>-1</sup>T<sup>-2</sup>]</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concept & Diagram Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Core Concepts & Analogy -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+            <h3 class="font-display text-lg font-bold text-slate-900 flex items-center gap-2 mb-3">
+              <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm font-extrabold">i</span>
+              What is Modulus of Elasticity?
+            </h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-3">
+              When a deforming force acts on a solid, internal restoring forces develop to oppose the change. For small deformations, <strong>Hooke's Law</strong> states:
+              <span class="font-mono font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">Stress = k × Strain</span>.
+            </p>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              The constant <strong>k</strong> (Modulus of Elasticity) measures how <strong>stiff</strong> or resistant a material is to elastic deformation. Since strain is a pure dimensionless ratio, the modulus of elasticity has the exact same units and dimensions as stress (<strong>N m<sup>-2</sup></strong> or <strong>Pa</strong>).
+            </p>
+
+            <!-- Crucial NCERT Misconception Buster -->
+            <div class="mt-4 bg-amber-50 border-l-4 border-amber-500 rounded-r-2xl p-4">
+              <p class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">⚡ NCERT Point to Ponder: Why is Steel MORE Elastic than Rubber?</p>
+              <p class="text-sm text-amber-950 leading-relaxed">
+                In everyday life, we think something that stretches easily (like rubber) is "more elastic." In Physics, <strong>elasticity means resistance to deformation and quick restoration</strong>! For the same load, steel stretches far less than rubber, so steel has a much larger Modulus of Elasticity (<span class="font-mono font-semibold">Y<sub>steel</sub> ≫ Y<sub>rubber</sub></span>). Therefore, <strong>steel is far more elastic than rubber</strong>!
+              </p>
+            </div>
+          </div>
+
+          <!-- Analogy Card -->
+          <div class="bg-gradient-to-r from-cyan-50 to-indigo-50 rounded-3xl p-5 border border-cyan-200/70">
+            <h4 class="font-display font-bold text-slate-900 text-base mb-2 flex items-center gap-2">
+              <span>🔗</span> Classroom Analogy: The Atomic Spring Mattress
+            </h4>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Imagine atoms inside a solid connected by tiny invisible springs. A material with a <strong>high modulus of elasticity</strong> (like Steel or Tungsten) has ultra-stiff springs—it takes a huge force to budge them even slightly. A material with a <strong>low modulus</strong> (like Wood or Polystyrene) has softer springs that deform easily under smaller loads.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Static Diagrammatic Representation (SVG) -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-base font-bold text-slate-900 mb-1">Static Diagram: Proportional Region (OA)</h3>
+            <p class="text-xs text-slate-500 mb-3">NCERT Fig. 8.2 — Slope of line OA gives the Modulus of Elasticity</p>
+          </div>
+          <svg viewBox="0 0 380 250" class="w-full h-auto bg-slate-50 rounded-2xl border border-slate-200 p-2">
+            <!-- Axes -->
+            <line x1="48" y1="215" x2="355" y2="215" stroke="#334155" stroke-width="2" />
+            <line x1="48" y1="215" x2="48" y2="20" stroke="#334155" stroke-width="2" />
+            <polygon points="355,215 347,210 347,220" fill="#334155" />
+            <polygon points="48,20 43,28 53,28" fill="#334155" />
+            <!-- Highlighted Proportional Region -->
+            <polygon points="48,215 112,215 112,82" fill="#6366f1" fill-opacity="0.14" />
+            <!-- Stress-Strain Curve -->
+            <path d="M 48 215 L 112 82 Q 124 62 142 60 Q 210 58 275 35 Q 305 32 325 58" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
+            <!-- Highlighted Linear OA Segment -->
+            <line x1="48" y1="215" x2="112" y2="82" stroke="#4f46e5" stroke-width="4" />
+            <!-- Dashed slope triangle -->
+            <line x1="112" y1="82" x2="112" y2="215" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4,4" />
+            <line x1="48" y1="82" x2="112" y2="82" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4,4" />
+            <!-- Key Points -->
+            <circle cx="48" cy="215" r="4" fill="#0f172a" />
+            <circle cx="112" cy="82" r="5" fill="#4f46e5" />
+            <circle cx="142" cy="60" r="4.5" fill="#f59e0b" />
+            <circle cx="275" cy="35" r="4.5" fill="#ef4444" />
+            <circle cx="325" cy="58" r="4.5" fill="#991b1b" />
+            <!-- Labels -->
+            <text x="38" y="230" font-size="12" font-weight="700" fill="#0f172a">O</text>
+            <text x="118" y="88" font-size="12" font-weight="700" fill="#4f46e5">A (Proportional Limit)</text>
+            <text x="148" y="54" font-size="11" font-weight="600" fill="#b45309">B (Yield Point)</text>
+            <text x="255" y="25" font-size="11" font-weight="600" fill="#dc2626">D (Ultimate)</text>
+            <text x="315" y="75" font-size="11" font-weight="600" fill="#991b1b">E (Fracture)</text>
+            <text x="15" y="125" font-size="12" font-weight="700" fill="#334155" transform="rotate(-90 15 125)">Stress (σ)</text>
+            <text x="180" y="238" font-size="12" font-weight="700" fill="#334155">Strain (ε)</text>
+            <!-- Slope Callout -->
+            <rect x="135" y="130" width="165" height="44" rx="8" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5" />
+            <text x="217" y="149" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Slope of OA = tan θ</text>
+            <text x="217" y="165" font-size="11" font-weight="700" fill="#4f46e5" text-anchor="middle">= Modulus of Elasticity</text>
+          </svg>
+          <p class="text-xs text-slate-500 mt-3 text-center">Hooke's law holds strictly in the linear region <strong>OA</strong>. Elastomers (rubber, aorta tissue) do not obey Hooke's law.</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SIMULATION 1: Hooke's Law & Material Stiffness Comparator -->
+      <div class="bg-white rounded-3xl p-6 shadow-md border border-indigo-200/80">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider">Interactive Lab 1</span>
+            <h3 class="font-display text-xl font-bold text-slate-900 mt-1">Modulus of Elasticity &amp; Slope Explorer</h3>
+            <p class="text-sm text-slate-500">Apply an external stress and compare how materials with different Moduli respond on the Stress-Strain graph!</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Controls -->
+          <div class="lg:col-span-5 space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Select Material</label>
+              <div class="grid grid-cols-2 gap-2" id="sim1MatBtns">
+                <button data-mat="steel" class="sim1-mat px-3 py-2 rounded-xl text-xs font-bold border-2 border-indigo-600 bg-indigo-600 text-white transition">Steel (200 GPa)</button>
+                <button data-mat="copper" class="sim1-mat px-3 py-2 rounded-xl text-xs font-bold border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-300 transition">Copper (110 GPa)</button>
+                <button data-mat="aluminium" class="sim1-mat px-3 py-2 rounded-xl text-xs font-bold border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-300 transition">Aluminium (70 GPa)</button>
+                <button data-mat="wood" class="sim1-mat px-3 py-2 rounded-xl text-xs font-bold border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-300 transition">Wood (13 GPa)</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-semibold text-slate-700 mb-1">
+                <span>Applied Stress (σ)</span>
+                <span class="font-mono text-indigo-700"><span id="sim1StressVal">50</span> MPa</span>
+              </div>
+              <input id="sim1StressSlider" type="range" min="0" max="100" value="50" step="1" class="w-full" />
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                <span>0 MPa</span><span>50 MPa</span><span>100 MPa</span>
+              </div>
+            </div>
+
+            <!-- Live Readouts -->
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <div class="bg-white p-3 rounded-xl border border-slate-200">
+                <p class="text-[11px] uppercase font-bold text-slate-400">Modulus (k)</p>
+                <p class="font-mono text-lg font-bold text-indigo-700" id="sim1ModulusOut">200 GPa</p>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-slate-200">
+                <p class="text-[11px] uppercase font-bold text-slate-400">Resulting Strain (ε)</p>
+                <p class="font-mono text-lg font-bold text-emerald-600" id="sim1StrainOut">0.025%</p>
+              </div>
+            </div>
+            <p id="sim1Insight" class="text-xs text-slate-600 bg-indigo-50 border border-indigo-100 rounded-xl p-3 leading-relaxed">
+              Notice how steeply Steel rises on the graph! For 50 MPa stress, Steel develops only 0.025% strain.
+            </p>
+          </div>
+
+          <!-- Canvas Visualization -->
+          <div class="lg:col-span-7 h-72 sm:h-80 bg-slate-900 rounded-2xl p-2 shadow-inner relative">
+            <canvas id="sim1Canvas" class="sim-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- NCERT Table 8.4 Summary of 3 Elastic Moduli -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+        <h3 class="font-display text-lg font-bold text-slate-900 mb-3">NCERT Table 8.4: The Three Types of Elastic Moduli at a Glance</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700">
+                <th class="p-3 rounded-tl-xl font-bold">Modulus Name</th>
+                <th class="p-3 font-bold">Type of Stress</th>
+                <th class="p-3 font-bold">Type of Strain</th>
+                <th class="p-3 font-bold">Formula</th>
+                <th class="p-3 font-bold">Shape / Volume Change</th>
+                <th class="p-3 rounded-tr-xl font-bold">State of Matter</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-indigo-50/50 transition">
+                <td class="p-3 font-bold text-indigo-700">Young's Modulus (Y)</td>
+                <td class="p-3">Tensile / Compressive (F/A)</td>
+                <td class="p-3">Longitudinal (ΔL/L)</td>
+                <td class="p-3 font-mono font-semibold">Y = FL / (A ΔL)</td>
+                <td class="p-3">Shape: Yes • Vol: No*</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">Solids only</span></td>
+              </tr>
+              <tr class="hover:bg-emerald-50/50 transition">
+                <td class="p-3 font-bold text-emerald-700">Shear Modulus (G)</td>
+                <td class="p-3">Tangential / Shearing (F/A)</td>
+                <td class="p-3">Shearing (Δx/L = θ)</td>
+                <td class="p-3 font-mono font-semibold">G = F / (A θ)</td>
+                <td class="p-3">Shape: Yes • Vol: No</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Solids only</span></td>
+              </tr>
+              <tr class="hover:bg-cyan-50/50 transition">
+                <td class="p-3 font-bold text-cyan-700">Bulk Modulus (B)</td>
+                <td class="p-3">Hydraulic Pressure (p)</td>
+                <td class="p-3">Volumetric (ΔV/V)</td>
+                <td class="p-3 font-mono font-semibold">B = -p / (ΔV/V)</td>
+                <td class="p-3">Shape: No • Vol: Yes</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800 text-xs font-bold">Solids, Liquids &amp; Gases</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Real-life Applications Card -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">🏗️</div>
+          <h4 class="font-display font-bold text-slate-900">Structural Engineering</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Engineers choose materials with high elastic moduli (steel, reinforced concrete) so skyscrapers and bridges stay within region OA under heavy loads.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">✈️</div>
+          <h4 class="font-display font-bold text-slate-900">Aerospace Design</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Aluminium alloys and carbon composites balance high stiffness-to-weight ratios so aircraft wings flex safely without permanent plastic set.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">❤️</div>
+          <h4 class="font-display font-bold text-slate-900">Biological Elastomers</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">The elastic tissue of the human aorta stretches to large strains with every heartbeat without obeying Hooke's law or undergoing plastic deformation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: YOUNG'S MODULUS (Y)                                          -->
+    <!-- =================================================================== -->
+    <section id="tab-young" class="tab-panel space-y-6">
+      <div class="bg-gradient-to-br from-blue-600 to-cyan-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider mb-2">NCERT Section 8.5.1</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Young's Modulus (Y)</h2>
+            <p class="text-blue-100 mt-2 text-sm sm:text-base leading-relaxed">
+              The ratio of tensile (or compressive) stress (σ) to the corresponding longitudinal strain (ε) within the proportional limit is defined as <strong>Young's Modulus (Y)</strong>. It applies strictly to <strong>solids</strong>.
+            </p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 shrink-0 text-center">
+            <div class="math-eq text-lg sm:text-xl font-bold text-white justify-center">
+              <span>Y =</span>
+              <span class="frac"><span class="num">σ</span><span class="den">ε</span></span>
+              <span>=</span>
+              <span class="frac"><span class="num">F · L</span><span class="den">A · ΔL</span></span>
+            </div>
+            <p class="text-xs text-cyan-200 mt-1.5">SI Unit: N m<sup>-2</sup> or Pa (GPa = 10<sup>9</sup> Pa)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Explanation & Table 8.1 -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+            <h3 class="font-display text-lg font-bold text-slate-900 mb-3">Key Concepts &amp; NCERT Insights</h3>
+            <ul class="space-y-2.5 text-sm sm:text-base text-slate-600">
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-600 font-bold mt-0.5">▸</span>
+                <span>For a given material, the magnitude of strain produced is the <strong>same</strong> whether the stress is tensile (stretching) or compressive (squeezing).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-600 font-bold mt-0.5">▸</span>
+                <span><strong>Why Steel Dominates Heavy Machinery:</strong> To stretch a thin wire of cross-section <span class="font-mono">0.1 cm²</span> by <span class="font-mono">0.1%</span>, Steel requires <strong>2000 N</strong>, Copper requires <strong>1100 N</strong>, Brass requires <strong>900 N</strong>, and Aluminium requires only <strong>690 N</strong>!</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-600 font-bold mt-0.5">▸</span>
+                <span>For a circular wire of radius <span class="font-mono">r</span> loaded with mass <span class="font-mono">M</span>: <span class="font-mono font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Y = (MgL) / (πr²ΔL)</span>.</span>
+              </li>
+            </ul>
+
+            <!-- Compact NCERT Table 8.1 -->
+            <div class="mt-5">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">NCERT Table 8.1: Young's Moduli &amp; Yield Strengths</h4>
+              <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-xs sm:text-sm text-left">
+                  <thead class="bg-slate-100 text-slate-700">
+                    <tr>
+                      <th class="p-2.5 font-bold">Substance</th>
+                      <th class="p-2.5 font-bold">Y (10<sup>9</sup> N m<sup>-2</sup>)</th>
+                      <th class="p-2.5 font-bold">Ultimate σ<sub>u</sub> (MPa)</th>
+                      <th class="p-2.5 font-bold">Yield σ<sub>y</sub> (MPa)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 font-mono">
+                    <tr class="bg-blue-50/40"><td class="p-2.5 font-sans font-semibold">Steel</td><td class="p-2.5 font-bold text-blue-700">200</td><td class="p-2.5">400</td><td class="p-2.5">250</td></tr>
+                    <tr><td class="p-2.5 font-sans font-semibold">Iron (wrought)</td><td class="p-2.5">190</td><td class="p-2.5">330</td><td class="p-2.5">170</td></tr>
+                    <tr><td class="p-2.5 font-sans font-semibold">Copper</td><td class="p-2.5">110</td><td class="p-2.5">400</td><td class="p-2.5">200</td></tr>
+                    <tr><td class="p-2.5 font-sans font-semibold">Aluminium</td><td class="p-2.5">70</td><td class="p-2.5">110</td><td class="p-2.5">95</td></tr>
+                    <tr><td class="p-2.5 font-sans font-semibold">Glass / Concrete</td><td class="p-2.5">65 / 30</td><td class="p-2.5">50 / 40</td><td class="p-2.5">—</td></tr>
+                    <tr><td class="p-2.5 font-sans font-semibold">Wood / Bone</td><td class="p-2.5">13 / 9.4</td><td class="p-2.5">50 / 170</td><td class="p-2.5">—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Static Diagram SVG -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-base font-bold text-slate-900">Static Diagram: Tensile Elongation</h3>
+            <p class="text-xs text-slate-500 mb-3">NCERT Fig. 8.1(a) — Cylindrical rod under normal force F</p>
+          </div>
+          <svg viewBox="0 0 340 260" class="w-full h-auto bg-slate-50 rounded-2xl border border-slate-200 p-2">
+            <!-- Ceiling clamp -->
+            <rect x="40" y="18" width="260" height="12" fill="#475569" rx="3" />
+            <!-- Original Rod -->
+            <rect x="85" y="30" width="38" height="145" fill="#bae6fd" stroke="#0284c7" stroke-width="2" />
+            <ellipse cx="104" cy="175" rx="19" ry="6" fill="#7dd3fc" stroke="#0284c7" stroke-width="2" />
+            <text x="104" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Unstretched</text>
+            <!-- Dimension L -->
+            <line x1="65" y1="30" x2="65" y2="175" stroke="#334155" stroke-width="1.5" />
+            <line x1="59" y1="30" x2="71" y2="30" stroke="#334155" stroke-width="1.5" />
+            <line x1="59" y1="175" x2="71" y2="175" stroke="#334155" stroke-width="1.5" />
+            <text x="52" y="108" font-size="14" font-weight="800" fill="#0f172a">L</text>
+
+            <!-- Stretched Rod -->
+            <rect x="205" y="30" width="34" height="180" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2" />
+            <ellipse cx="222" cy="210" rx="17" ry="5.5" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2" />
+            <!-- Dashed original bottom -->
+            <line x1="188" y1="175" x2="265" y2="175" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3" />
+            <line x1="255" y1="175" x2="255" y2="210" stroke="#ef4444" stroke-width="2" />
+            <text x="264" y="197" font-size="14" font-weight="800" fill="#dc2626">ΔL</text>
+            <!-- Force Arrow F -->
+            <line x1="222" y1="215" x2="222" y2="248" stroke="#dc2626" stroke-width="3" />
+            <polygon points="222,253 216,243 228,243" fill="#dc2626" />
+            <text x="236" y="246" font-size="14" font-weight="800" fill="#dc2626">F</text>
+            <!-- Cross-section label -->
+            <text x="222" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Area A</text>
+          </svg>
+          <p class="text-xs text-slate-500 mt-3 text-center">Remember NCERT Point to Ponder #1: Tension at any cross-section of a wire suspended from a ceiling with load F is <strong>F</strong> (not 2F).</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SIMULATION 2: Tensile Testing Rig -->
+      <div class="bg-white rounded-3xl p-6 shadow-md border border-blue-200/80">
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider">Interactive Lab 2</span>
+        <h3 class="font-display text-xl font-bold text-slate-900 mt-1">Virtual Tensile Testing Machine</h3>
+        <p class="text-sm text-slate-500 mb-4">Test NCERT Example 8.1 (Structural Steel Rod: r = 10 mm, L = 1.0 m, F = 100 kN) or experiment with other materials!</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Rod Material</label>
+              <select id="sim2Mat" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none">
+                <option value="steel">Structural Steel (Y = 200 GPa, σy = 250 MPa)</option>
+                <option value="copper">Copper (Y = 110 GPa, σy = 200 MPa)</option>
+                <option value="aluminium">Aluminium (Y = 70 GPa, σy = 95 MPa)</option>
+                <option value="bone">Human Bone / Femur (Y = 9.4 GPa, σu = 170 MPa)</option>
+                <option value="wood">Wood (Y = 13 GPa, σu = 50 MPa)</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Tensile Force (F)</span>
+                <span class="font-mono text-blue-700"><span id="sim2FVal">50</span> kN</span>
+              </div>
+              <input id="sim2F" type="range" min="1" max="150" value="50" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Original Length (L)</span>
+                <span class="font-mono text-blue-700"><span id="sim2LVal">1.0</span> m</span>
+              </div>
+              <input id="sim2L" type="range" min="0.5" max="4.0" step="0.1" value="1.0" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Rod Radius (r)</span>
+                <span class="font-mono text-blue-700"><span id="sim2RVal">10</span> mm</span>
+              </div>
+              <input id="sim2R" type="range" min="4" max="20" step="1" value="10" class="w-full" />
+            </div>
+
+            <button id="sim2PresetBtn" class="w-full py-2 px-3 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-800 text-xs font-bold transition">
+              Load NCERT Example 8.1 Preset (Steel, 100 kN, 1m, 10mm)
+            </button>
+
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                <p class="text-[10px] font-bold uppercase text-slate-400">Stress (σ)</p>
+                <p id="sim2StressOut" class="font-mono text-xs sm:text-sm font-bold text-slate-900">159 MPa</p>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                <p class="text-[10px] font-bold uppercase text-slate-400">Elongation ΔL</p>
+                <p id="sim2DLOut" class="font-mono text-xs sm:text-sm font-bold text-blue-700">0.80 mm</p>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                <p class="text-[10px] font-bold uppercase text-slate-400">Strain</p>
+                <p id="sim2StrainOut" class="font-mono text-xs sm:text-sm font-bold text-emerald-600">0.080%</p>
+              </div>
+            </div>
+            <div id="sim2Status" class="text-xs font-semibold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">
+              ✅ Safe Elastic Region (Within Yield Strength)
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 h-72 sm:h-80 bg-slate-900 rounded-2xl p-2 shadow-inner">
+            <canvas id="sim2Canvas" class="sim-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-Life Applications -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">🤸</div>
+          <h4 class="font-display font-bold text-slate-900">Human Femur in Circus Pyramid</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">In NCERT Ex 8.3, a 220 kg pyramid compresses each thighbone (<span class="font-mono">Y = 9.4 GPa</span>) by just <strong>0.0455 mm</strong> (0.0091%)!</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">🌉</div>
+          <h4 class="font-display font-bold text-slate-900">Suspension Bridge Cables</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">High-tensile steel cables (<span class="font-mono">Y = 200 GPa</span>) carry thousands of tonnes of traffic with minimal vertical sag.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">🎸</div>
+          <h4 class="font-display font-bold text-slate-900">Musical Instrument Strings</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Piano and guitar strings use high-Young's-modulus steel so they can withstand high tension without snapping or losing pitch.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: SHEAR MODULUS / RIGIDITY MODULUS (G)                         -->
+    <!-- =================================================================== -->
+    <section id="tab-shear" class="tab-panel space-y-6">
+      <div class="bg-gradient-to-br from-emerald-600 to-teal-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider mb-2">NCERT Section 8.5.2</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Shear Modulus / Modulus of Rigidity (G)</h2>
+            <p class="text-emerald-100 mt-2 text-sm sm:text-base leading-relaxed">
+              The ratio of shearing (tangential) stress (σ<sub>s</sub>) to the corresponding shearing strain (θ) is called the <strong>Shear Modulus (G)</strong> or <strong>Modulus of Rigidity</strong>. It changes the <em>shape</em> without changing the <em>volume</em>.
+            </p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 shrink-0 text-center">
+            <div class="math-eq text-lg sm:text-xl font-bold text-white justify-center">
+              <span>G =</span>
+              <span class="frac"><span class="num">F / A</span><span class="den">Δx / L</span></span>
+              <span>=</span>
+              <span class="frac"><span class="num">F</span><span class="den">A · θ</span></span>
+            </div>
+            <p class="text-xs text-emerald-200 mt-1.5">For most metals: G ≈ Y / 3 • Solids only!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+            <h3 class="font-display text-lg font-bold text-slate-900 mb-3">Understanding Shear Deformation</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-3">
+              When two equal and opposite forces act <strong>parallel</strong> to opposite faces of a solid (such that net force and net torque are zero), the layers slide relative to each other. If the upper face shifts sideways by <span class="font-mono font-semibold">Δx</span> over a height <span class="font-mono font-semibold">L</span>:
+            </p>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 font-mono text-sm text-emerald-900 mb-4 space-y-1">
+              <p>Shearing Strain = Δx / L = tan θ ≈ θ  (for small angle θ in radians)</p>
+              <p>Shearing Stress σ<sub>s</sub> = G × θ</p>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <strong>Why Only Solids?</strong> Liquids and gases have no fixed shape and flow immediately under the smallest tangential force; hence their shear modulus is zero (<span class="font-mono">G = 0</span>).
+            </p>
+
+            <!-- Compact Table 8.2 -->
+            <div class="mt-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">NCERT Table 8.2: Shear Moduli (G in GPa)</h4>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center font-mono text-xs">
+                <div class="bg-slate-50 p-2 rounded-xl border border-slate-200"><div class="font-sans font-bold text-slate-700">Tungsten</div><div class="text-emerald-700 font-bold">150</div></div>
+                <div class="bg-slate-50 p-2 rounded-xl border border-slate-200"><div class="font-sans font-bold text-slate-700">Steel</div><div class="text-emerald-700 font-bold">84</div></div>
+                <div class="bg-slate-50 p-2 rounded-xl border border-slate-200"><div class="font-sans font-bold text-slate-700">Copper</div><div class="text-emerald-700 font-bold">42</div></div>
+                <div class="bg-slate-50 p-2 rounded-xl border border-slate-200"><div class="font-sans font-bold text-slate-700">Aluminium</div><div class="text-emerald-700 font-bold">25</div></div>
+                <div class="bg-slate-50 p-2 rounded-xl border border-slate-200"><div class="font-sans font-bold text-slate-700">Lead</div><div class="text-emerald-700 font-bold">5.6</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Static SVG Diagram: Book Push & Sheared Block -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-base font-bold text-slate-900">Static Diagram: Tangential Shear</h3>
+            <p class="text-xs text-slate-500 mb-3">NCERT Fig. 8.1(b) &amp; 8.5 — Riveted block under tangential force F</p>
+          </div>
+          <svg viewBox="0 0 340 245" class="w-full h-auto bg-slate-50 rounded-2xl border border-slate-200 p-2">
+            <!-- Floor base -->
+            <rect x="25" y="195" width="290" height="22" fill="#cbd5e1" stroke="#475569" stroke-width="2" rx="3" />
+            <text x="170" y="210" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">FIXED / RIVETED BASE</text>
+            <!-- Original dashed cube -->
+            <rect x="85" y="65" width="130" height="130" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4" />
+            <!-- Sheared parallelogram -->
+            <polygon points="85,195 215,195 255,65 125,65" fill="#a7f3d0" fill-opacity="0.7" stroke="#059669" stroke-width="2.5" />
+            <!-- Delta x bracket -->
+            <line x1="85" y1="52" x2="125" y2="52" stroke="#dc2626" stroke-width="2" />
+            <line x1="85" y1="46" x2="85" y2="58" stroke="#dc2626" stroke-width="2" />
+            <line x1="125" y1="46" x2="125" y2="58" stroke="#dc2626" stroke-width="2" />
+            <text x="105" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">Δx</text>
+            <!-- Angle theta arc -->
+            <path d="M 85 150 A 45 45 0 0 1 99 152" fill="none" stroke="#0f172a" stroke-width="2" />
+            <text x="95" y="142" font-size="13" font-weight="800" fill="#0f172a">θ</text>
+            <!-- Height L -->
+            <line x1="65" y1="65" x2="65" y2="195" stroke="#334155" stroke-width="1.5" />
+            <text x="48" y="135" font-size="14" font-weight="800" fill="#0f172a">L</text>
+            <!-- Force arrow F -->
+            <line x1="255" y1="65" x2="310" y2="65" stroke="#dc2626" stroke-width="3" />
+            <polygon points="315,65 305,59 305,71" fill="#dc2626" />
+            <text x="290" y="54" font-size="14" font-weight="800" fill="#dc2626">F (Tangential)</text>
+          </svg>
+          <p class="text-xs text-slate-500 mt-3 text-center">Try pressing a thick Physics textbook with your palm and pushing sideways—you are applying <strong>shearing stress</strong>!</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SIMULATION 3: Shear Block Lab -->
+      <div class="bg-white rounded-3xl p-6 shadow-md border border-emerald-200/80">
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold uppercase tracking-wider">Interactive Lab 3</span>
+        <h3 class="font-display text-xl font-bold text-slate-900 mt-1">Shear Deformation &amp; Rigidity Simulator</h3>
+        <p class="text-sm text-slate-500 mb-4">Push the top face of a riveted slab (like NCERT Example 8.4: Lead slab 50 cm × 50 cm × 10 cm) and inspect Δx and shear angle θ!</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Slab Material</label>
+              <select id="sim3Mat" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 outline-none">
+                <option value="lead">Lead (G = 5.6 GPa) — NCERT Ex 8.4</option>
+                <option value="wood">Wood (G = 10 GPa)</option>
+                <option value="aluminium">Aluminium (G = 25 GPa)</option>
+                <option value="copper">Copper (G = 42 GPa)</option>
+                <option value="steel">Steel (G = 84 GPa)</option>
+                <option value="tungsten">Tungsten (G = 150 GPa)</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Tangential Force (F)</span>
+                <span class="font-mono text-emerald-700"><span id="sim3FVal">90</span> kN</span>
+              </div>
+              <input id="sim3F" type="range" min="0" max="250" value="90" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Slab Height (L)</span>
+                <span class="font-mono text-emerald-700"><span id="sim3LVal">0.50</span> m</span>
+              </div>
+              <input id="sim3L" type="range" min="0.2" max="1.0" step="0.05" value="0.50" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Sheared Face Area (A)</span>
+                <span class="font-mono text-emerald-700"><span id="sim3AVal">0.05</span> m²</span>
+              </div>
+              <input id="sim3A" type="range" min="0.01" max="0.15" step="0.01" value="0.05" class="w-full" />
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                <p class="text-[10px] font-bold uppercase text-slate-400">Shear Stress</p>
+                <p id="sim3StressOut" class="font-mono text-xs sm:text-sm font-bold text-slate-900">1.80 MPa</p>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                <p class="text-[10px] font-bold uppercase text-slate-400">Shift Δx</p>
+                <p id="sim3DxOut" class="font-mono text-xs sm:text-sm font-bold text-emerald-700">0.16 mm</p>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                <p class="text-[10px] font-bold uppercase text-slate-400">Angle θ</p>
+                <p id="sim3ThetaOut" class="font-mono text-xs sm:text-sm font-bold text-teal-600">0.018°</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 h-72 sm:h-80 bg-slate-900 rounded-2xl p-2 shadow-inner">
+            <canvas id="sim3Canvas" class="sim-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-life Applications -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">🌀</div>
+          <h4 class="font-display font-bold text-slate-900">Stretching a Helical Spring</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1"><strong>NCERT Exercise 8.4(b):</strong> Pulling a coiled spring twists the wire! Thus its stretching is governed by its <strong>Shear Modulus (G)</strong>, not Young's modulus.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">🔩</div>
+          <h4 class="font-display font-bold text-slate-900">Drive Shafts &amp; Rivets</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Automobile axles and aircraft rivets undergo immense torsional and shearing stresses, requiring metals with high G like steel and titanium.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">✂️</div>
+          <h4 class="font-display font-bold text-slate-900">Scissors &amp; Metal Shears</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Two opposing blades apply concentrated tangential shear stress that exceeds the material's shear strength, slicing cleanly through it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: BULK MODULUS (B) & COMPRESSIBILITY (k)                       -->
+    <!-- =================================================================== -->
+    <section id="tab-bulk" class="tab-panel space-y-6">
+      <div class="bg-gradient-to-br from-cyan-600 to-sky-800 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider mb-2">NCERT Section 8.5.3</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Bulk Modulus (B) &amp; Compressibility (k)</h2>
+            <p class="text-cyan-100 mt-2 text-sm sm:text-base leading-relaxed">
+              When a body is submerged in a fluid under uniform hydraulic pressure (p), its volume decreases without any change in shape. The ratio of hydraulic stress to volume strain is the <strong>Bulk Modulus (B)</strong>.
+            </p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 shrink-0 text-center space-y-1">
+            <div class="math-eq text-lg sm:text-xl font-bold text-white justify-center">
+              <span>B = −</span>
+              <span class="frac"><span class="num">p</span><span class="den">ΔV / V</span></span>
+            </div>
+            <div class="text-xs font-mono text-cyan-200">Compressibility k = 1 / B</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+            <h3 class="font-display text-lg font-bold text-slate-900 mb-3">Why the Negative Sign &amp; Why Gases Compress Most?</h3>
+            <ul class="space-y-2.5 text-sm sm:text-base text-slate-600">
+              <li class="flex items-start gap-2.5">
+                <span class="text-cyan-600 font-bold mt-0.5">▸</span>
+                <span><strong>Significance of Minus Sign:</strong> An increase in pressure (<span class="font-mono">+p</span>) causes a decrease in volume (<span class="font-mono">−ΔV</span>). The negative sign ensures that for a system in equilibrium, <strong>Bulk Modulus B is always positive</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-cyan-600 font-bold mt-0.5">▸</span>
+                <span><strong>Compressibility (k):</strong> Defined as the reciprocal of Bulk Modulus (<span class="font-mono">k = 1/B</span>), i.e., fractional change in volume per unit increase in pressure.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-cyan-600 font-bold mt-0.5">▸</span>
+                <span><strong>Solids vs Liquids vs Gases:</strong> <span class="font-mono font-bold text-cyan-700">B<sub>solids</sub> &gt; B<sub>liquids</sub> ≫ B<sub>gases</sub></span>. Gases are about <strong>a million times more compressible than solids</strong> because gas molecules are very poorly coupled to their neighbours!</span>
+              </li>
+            </ul>
+
+            <div class="mt-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">NCERT Table 8.3: Bulk Moduli (GPa)</h4>
+              <div class="grid grid-cols-3 gap-2 text-xs font-mono">
+                <div class="bg-indigo-50 p-3 rounded-xl border border-indigo-100">
+                  <div class="font-sans font-bold text-indigo-800 mb-1">Solids</div>
+                  <div>Steel: <b>160</b></div>
+                  <div>Copper: <b>140</b></div>
+                  <div>Glass: <b>37</b></div>
+                </div>
+                <div class="bg-cyan-50 p-3 rounded-xl border border-cyan-100">
+                  <div class="font-sans font-bold text-cyan-800 mb-1">Liquids</div>
+                  <div>Mercury: <b>25</b></div>
+                  <div>Water: <b>2.2</b></div>
+                  <div>Ethanol: <b>0.9</b></div>
+                </div>
+                <div class="bg-amber-50 p-3 rounded-xl border border-amber-100">
+                  <div class="font-sans font-bold text-amber-800 mb-1">Gases (STP)</div>
+                  <div>Air: <b>1.0×10<sup>-4</sup></b></div>
+                  <div class="font-sans text-[11px] text-amber-800 mt-1">(Huge k!)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Static Diagram SVG -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-base font-bold text-slate-900">Static Diagram: Hydraulic Compression</h3>
+            <p class="text-xs text-slate-500 mb-3">NCERT Fig. 8.1(d) — Uniform normal pressure compresses volume</p>
+          </div>
+          <svg viewBox="0 0 320 240" class="w-full h-auto bg-sky-50/70 rounded-2xl border border-sky-200 p-2">
+            <!-- Outer Original Sphere -->
+            <circle cx="160" cy="120" r="74" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" stroke-dasharray="6,4" />
+            <!-- Compressed Sphere -->
+            <circle cx="160" cy="120" r="56" fill="#38bdf8" fill-opacity="0.45" stroke="#0369a1" stroke-width="2.5" />
+            <!-- Inward Pressure Arrows (8 directions) -->
+            <g stroke="#dc2626" stroke-width="2.5" fill="#dc2626">
+              <line x1="160" y1="12" x2="160" y2="38" /><polygon points="160,42 155,34 165,34" />
+              <line x1="160" y1="228" x2="160" y2="202" /><polygon points="160,198 155,206 165,206" />
+              <line x1="52" y1="120" x2="78" y2="120" /><polygon points="82,120 74,115 74,125" />
+              <line x1="268" y1="120" x2="242" y2="120" /><polygon points="238,120 246,115 246,125" />
+              <line x1="84" y1="44" x2="102" y2="62" /><polygon points="105,65 96,63 103,56" />
+              <line x1="236" y1="44" x2="218" y2="62" /><polygon points="215,65 217,56 224,63" />
+              <line x1="84" y1="196" x2="102" y2="178" /><polygon points="105,175 103,184 96,177" />
+              <line x1="236" y1="196" x2="218" y2="178" /><polygon points="215,175 224,177 217,184" />
+            </g>
+            <text x="160" y="116" text-anchor="middle" font-size="13" font-weight="800" fill="#0c4a6e">V − ΔV</text>
+            <text x="160" y="133" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">Shape Unchanged!</text>
+            <text x="242" y="88" font-size="12" font-weight="800" fill="#dc2626">p (Fluid)</text>
+          </svg>
+          <p class="text-xs text-slate-500 mt-3 text-center">Unlike Young's and Shear moduli, <strong>Bulk Modulus applies to all three states of matter</strong>.</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SIMULATION 4: Deep-Sea Hydraulic Compression Chamber -->
+      <div class="bg-white rounded-3xl p-6 shadow-md border border-cyan-200/80">
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 text-xs font-bold uppercase tracking-wider">Interactive Lab 4</span>
+        <h3 class="font-display text-xl font-bold text-slate-900 mt-1">Deep-Ocean Hydraulic Pressure Chamber</h3>
+        <p class="text-sm text-slate-500 mb-4">Submerge different materials down to 11,000 m (Mariana Trench) or test <strong>NCERT Example 8.5</strong> (Indian Ocean, 3000 m depth)!</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Submerged Substance</label>
+              <select id="sim4Mat" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 outline-none">
+                <option value="water">Water (B = 2.2 GPa) — NCERT Ex 8.5</option>
+                <option value="ethanol">Ethanol (B = 0.9 GPa)</option>
+                <option value="glass">Glass Sphere (B = 37 GPa)</option>
+                <option value="steel">Steel Sphere (B = 160 GPa)</option>
+                <option value="air">Trapped Air Bubble (B = 0.0001 GPa)</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Ocean Depth (h)</span>
+                <span class="font-mono text-cyan-700"><span id="sim4DepthVal">3000</span> m</span>
+              </div>
+              <input id="sim4Depth" type="range" min="0" max="11000" step="100" value="3000" class="w-full" />
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                <span>Surface (0m)</span><span>Indian Ocean (3km)</span><span>Mariana (11km)</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-white p-3 rounded-xl border border-slate-200">
+                <p class="text-[10px] uppercase font-bold text-slate-400">Hydraulic Pressure (p = hρg)</p>
+                <p id="sim4POut" class="font-mono text-sm sm:text-base font-bold text-slate-900">30.0 MPa</p>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-slate-200">
+                <p class="text-[10px] uppercase font-bold text-slate-400">Compression |ΔV/V|</p>
+                <p id="sim4CompOut" class="font-mono text-sm sm:text-base font-bold text-cyan-700">1.36%</p>
+              </div>
+            </div>
+            <div class="bg-cyan-50 border border-cyan-200 rounded-xl p-3 text-xs text-cyan-950">
+              <strong>Compressibility (k = 1/B):</strong> <span id="sim4KOut" class="font-mono font-bold">4.55 × 10⁻¹⁰ Pa⁻¹</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 h-72 sm:h-80 bg-slate-950 rounded-2xl p-2 shadow-inner">
+            <canvas id="sim4Canvas" class="sim-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-life Applications -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">🤿</div>
+          <h4 class="font-display font-bold text-slate-900">Deep-Sea Submarines</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Titanium and high-strength steel hulls have massive bulk moduli to resist crushing hydrostatic pressures thousands of metres underwater.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">🚗</div>
+          <h4 class="font-display font-bold text-slate-900">Hydraulic Brakes &amp; Lifts</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Brake fluids have a relatively high bulk modulus (low compressibility), transmitting pedal force instantly without spongy volume loss.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">🔊</div>
+          <h4 class="font-display font-bold text-slate-900">Speed of Sound in Fluids</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Sound travels faster in water (~1480 m/s) than in air (~340 m/s) because water's bulk modulus is ~22,000 times larger than air's!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: POISSON'S RATIO                                              -->
+    <!-- =================================================================== -->
+    <section id="tab-poisson" class="tab-panel space-y-6">
+      <div class="bg-gradient-to-br from-violet-600 to-purple-800 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider mb-2">NCERT Section 8.5.4</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Poisson's Ratio (ν or σ)</h2>
+            <p class="text-violet-100 mt-2 text-sm sm:text-base leading-relaxed">
+              When a wire is stretched longitudinally, it simultaneously gets slightly <strong>thinner</strong> in diameter! Simon Poisson showed that within the elastic limit, <strong>lateral strain is directly proportional to longitudinal strain</strong>.
+            </p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 shrink-0 text-center">
+            <div class="math-eq text-lg sm:text-xl font-bold text-white justify-center">
+              <span>ν =</span>
+              <span class="frac"><span class="num">Lateral Strain</span><span class="den">Longitudinal Strain</span></span>
+              <span>=</span>
+              <span class="frac"><span class="num">Δd / d</span><span class="den">ΔL / L</span></span>
+            </div>
+            <p class="text-xs text-violet-200 mt-1.5">Pure dimensionless number • No SI unit!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-4">
+          <h3 class="font-display text-lg font-bold text-slate-900">Core Concepts &amp; NCERT Facts</h3>
+          <ul class="space-y-2.5 text-sm sm:text-base text-slate-600">
+            <li class="flex items-start gap-2.5">
+              <span class="text-violet-600 font-bold mt-0.5">▸</span>
+              <span><strong>Lateral Strain:</strong> Strain perpendicular to the applied force. If original diameter is <span class="font-mono">d</span> and contraction is <span class="font-mono">Δd</span>, lateral strain = <span class="font-mono font-semibold">Δd / d</span>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-violet-600 font-bold mt-0.5">▸</span>
+              <span><strong>Longitudinal Strain:</strong> Strain along the applied force = <span class="font-mono font-semibold">ΔL / L</span>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-violet-600 font-bold mt-0.5">▸</span>
+              <span><strong>Pure Number:</strong> Being a ratio of two strains, Poisson's ratio has <strong>no units and no dimensions</strong>. It depends solely on the nature of the material.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-violet-600 font-bold mt-0.5">▸</span>
+              <span><strong>NCERT Values:</strong> For <strong>Steel</strong>, Poisson's ratio lies between <strong>0.28 and 0.30</strong>. For <strong>Aluminium alloys</strong>, it is about <strong>0.33</strong>. (Theoretical limits: −1 to +0.5; practical solids: 0 to 0.5).</span>
+            </li>
+          </ul>
+          <div class="bg-violet-50 border border-violet-200 rounded-2xl p-4 text-sm text-violet-950">
+            <strong>💡 Classroom Analogy:</strong> Think of stretching a rubber band or a piece of chewing gum—as it gets longer (<span class="font-mono">+ΔL</span>), its middle visibly narrows (<span class="font-mono">−Δd</span>). Conversely, squeezing a squishy eraser makes it bulge outward sideways!
+          </div>
+        </div>
+
+        <!-- Static Diagram SVG -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-base font-bold text-slate-900">Static Diagram: Lateral Contraction</h3>
+            <p class="text-xs text-slate-500 mb-3">Longitudinal elongation (+ΔL) causes lateral thinning (−Δd)</p>
+          </div>
+          <svg viewBox="0 0 360 220" class="w-full h-auto bg-slate-50 rounded-2xl border border-slate-200 p-2">
+            <!-- Fixed Wall -->
+            <rect x="20" y="35" width="14" height="150" fill="#475569" rx="2" />
+            <!-- Original dashed wire -->
+            <rect x="34" y="75" width="200" height="70" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4" />
+            <!-- Stretched thinner wire -->
+            <rect x="34" y="88" width="260" height="44" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2.5" rx="2" />
+            <!-- Force arrow -->
+            <line x1="294" y1="110" x2="340" y2="110" stroke="#dc2626" stroke-width="3" />
+            <polygon points="346,110 336,104 336,116" fill="#dc2626" />
+            <text x="322" y="98" font-size="14" font-weight="800" fill="#dc2626">F</text>
+            <!-- Labels L and dL -->
+            <line x1="34" y1="168" x2="234" y2="168" stroke="#334155" stroke-width="1.5" />
+            <text x="134" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Original L</text>
+            <line x1="234" y1="168" x2="294" y2="168" stroke="#7c3aed" stroke-width="2" />
+            <text x="264" y="185" text-anchor="middle" font-size="13" font-weight="800" fill="#7c3aed">+ΔL</text>
+            <!-- Diameter d and d - dd -->
+            <line x1="120" y1="75" x2="120" y2="145" stroke="#64748b" stroke-width="1.5" />
+            <text x="108" y="68" font-size="12" font-weight="700" fill="#475569">d</text>
+            <line x1="190" y1="88" x2="190" y2="132" stroke="#7c3aed" stroke-width="2" />
+            <text x="200" y="114" font-size="12" font-weight="800" fill="#5b21b6">d − Δd</text>
+          </svg>
+          <p class="text-xs text-slate-500 mt-3 text-center">Notice: <span class="font-mono font-semibold">ν = (Δd/d) / (ΔL/L) = (Δd/ΔL) × (L/d)</span></p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SIMULATION 5: Poisson's Ratio Visualizer -->
+      <div class="bg-white rounded-3xl p-6 shadow-md border border-violet-200/80">
+        <span class="px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-700 text-xs font-bold uppercase tracking-wider">Interactive Lab 5</span>
+        <h3 class="font-display text-xl font-bold text-slate-900 mt-1">Poisson's Ratio Dual-View Stretcher (Side + Cross-Section)</h3>
+        <p class="text-sm text-slate-500 mb-4">Compare Cork (ν ≈ 0), Steel (ν = 0.29), Aluminium (ν = 0.33), and Rubber (ν = 0.48) as you apply longitudinal strain!</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Select Material</label>
+              <select id="sim5Mat" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 outline-none">
+                <option value="0.29">Steel (ν = 0.29)</option>
+                <option value="0.33">Aluminium Alloy (ν = 0.33)</option>
+                <option value="0.48">Rubber (ν = 0.48 — Nearly constant volume)</option>
+                <option value="0.00">Cork (ν ≈ 0.00 — Zero lateral expansion!)</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Longitudinal Strain (ΔL/L)</span>
+                <span class="font-mono text-violet-700"><span id="sim5StrainVal">20</span>% (Exaggerated view)</span>
+              </div>
+              <input id="sim5Strain" type="range" min="0" max="45" value="20" class="w-full" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-white p-3 rounded-xl border border-slate-200">
+                <p class="text-[10px] uppercase font-bold text-slate-400">Lateral Strain (Δd/d)</p>
+                <p id="sim5LatOut" class="font-mono text-base font-bold text-violet-700">5.80%</p>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-slate-200">
+                <p class="text-[10px] uppercase font-bold text-slate-400">Poisson's Ratio (ν)</p>
+                <p id="sim5NuOut" class="font-mono text-base font-bold text-slate-900">0.29</p>
+              </div>
+            </div>
+            <p id="sim5Note" class="text-xs text-violet-900 bg-violet-50 border border-violet-200 p-3 rounded-xl">
+              When stretched by 20%, Steel's diameter shrinks by 5.8%. Try selecting <strong>Cork</strong> to see why it makes the perfect bottle stopper!
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 h-72 sm:h-80 bg-slate-900 rounded-2xl p-2 shadow-inner">
+            <canvas id="sim5Canvas" class="sim-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-life Applications -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">🍾</div>
+          <h4 class="font-display font-bold text-slate-900">Cork Bottle Stoppers</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Cork has <span class="font-mono font-bold">ν ≈ 0</span>! Pushing it into a narrow glass bottle neck does NOT make it bulge sideways and crack the glass.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">🔧</div>
+          <h4 class="font-display font-bold text-slate-900">Rubber O-Rings &amp; Seals</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Rubber has <span class="font-mono font-bold">ν ≈ 0.5</span>; when compressed between two pipes, it bulges strongly sideways to create a leak-proof seal.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">🩺</div>
+          <h4 class="font-display font-bold text-slate-900">Medical Stents</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Biomedical engineers design special meshes with tailored Poisson's ratios so arterial stents expand smoothly inside blood vessels.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 6: ELASTIC POTENTIAL ENERGY IN A STRETCHED WIRE                 -->
+    <!-- =================================================================== -->
+    <section id="tab-energy" class="tab-panel space-y-6">
+      <div class="bg-gradient-to-br from-rose-600 to-orange-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider mb-2">NCERT Section 8.5.5</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Elastic Potential Energy in a Stretched Wire</h2>
+            <p class="text-rose-100 mt-2 text-sm sm:text-base leading-relaxed">
+              When a wire is stretched under tensile stress, work is done against the internal inter-atomic restoring forces. This work is stored inside the wire as <strong>Elastic Potential Energy (U)</strong>.
+            </p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 shrink-0 text-center space-y-1">
+            <div class="math-eq text-lg sm:text-xl font-bold text-white justify-center">
+              <span>u =</span>
+              <span class="frac"><span class="num">1</span><span class="den">2</span></span>
+              <span>σ · ε</span>
+            </div>
+            <p class="text-xs text-orange-100">Energy per unit volume (J m<sup>-3</sup>)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step-by-Step NCERT Derivation + Static Diagram -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+          <h3 class="font-display text-lg font-bold text-slate-900 mb-3">Step-by-Step NCERT Derivation</h3>
+          <div class="space-y-3 text-sm text-slate-700">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="font-bold text-rose-600">Step 1:</span> Consider a wire of original length <span class="font-mono font-semibold">L</span>, cross-section <span class="font-mono font-semibold">A</span>, and Young's modulus <span class="font-mono font-semibold">Y</span> elongated by a length <span class="font-mono font-semibold">l</span>. From <span class="font-mono">Y = (F·L)/(A·l)</span>:
+              <div class="mt-1.5 font-mono font-bold text-slate-900">F = (Y · A · l) / L</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="font-bold text-rose-600">Step 2:</span> Work done <span class="font-mono">dW</span> for an infinitesimal further elongation <span class="font-mono">dl</span>:
+              <div class="mt-1.5 font-mono font-bold text-slate-900">dW = F · dl = (Y · A · l / L) dl</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="font-bold text-rose-600">Step 3:</span> Total work done <span class="font-mono">W</span> to stretch from <span class="font-mono">0</span> to <span class="font-mono">l</span>:
+              <div class="mt-1.5 font-mono font-bold text-slate-900">W = ∫<sub>0</sub><sup>l</sup> (YA/L) l dl = ½ (YA / L) l² = ½ · Y · (l/L)² · (A·L)</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+              <span class="font-bold text-rose-700">Final Forms (Stored Energy U = W):</span>
+              <div class="mt-1.5 font-mono text-xs sm:text-sm font-bold text-rose-950 space-y-1">
+                <div>U = ½ × Force × Elongation = ½ F l</div>
+                <div>U = ½ × Stress × Strain × Volume (A·L)</div>
+                <div class="text-rose-700">Energy Density u = U / Volume = ½ σ ε = ½ Y ε² = σ² / (2Y)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Static SVG: Area Under Stress-Strain Curve -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-base font-bold text-slate-900">Graphical Meaning of Energy Density</h3>
+            <p class="text-xs text-slate-500 mb-3">Area under the Stress–Strain graph equals Elastic Energy per unit volume (u)</p>
+          </div>
+          <svg viewBox="0 0 340 245" class="w-full h-auto bg-slate-50 rounded-2xl border border-slate-200 p-2">
+            <!-- Axes -->
+            <line x1="48" y1="205" x2="315" y2="205" stroke="#334155" stroke-width="2" />
+            <line x1="48" y1="205" x2="48" y2="25" stroke="#334155" stroke-width="2" />
+            <polygon points="315,205 307,200 307,210" fill="#334155" />
+            <polygon points="48,25 43,33 53,33" fill="#334155" />
+            <!-- Shaded Triangle -->
+            <polygon points="48,205 255,205 255,55" fill="#fb7185" fill-opacity="0.28" stroke="#e11d48" stroke-width="2.5" />
+            <line x1="48" y1="55" x2="255" y2="55" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4" />
+            <!-- Labels -->
+            <text x="36" y="60" font-size="13" font-weight="800" fill="#e11d48">σ</text>
+            <text x="255" y="222" text-anchor="middle" font-size="13" font-weight="800" fill="#e11d48">ε</text>
+            <text x="18" y="120" font-size="12" font-weight="700" fill="#334155" transform="rotate(-90 18 120)">Stress (σ)</text>
+            <text x="160" y="232" font-size="12" font-weight="700" fill="#334155">Strain (ε)</text>
+            <text x="185" y="150" text-anchor="middle" font-size="13" font-weight="800" fill="#9f1239">Area = ½ σ ε</text>
+            <text x="185" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">= Energy Density (u)</text>
+          </svg>
+          <p class="text-xs text-slate-500 mt-3 text-center">Why the factor of <strong>½</strong>? Because the stretching force grows linearly from 0 to F, so the <em>average force</em> is F/2!</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SIMULATION 6: Elastic Energy & Area-Under-Curve Lab -->
+      <div class="bg-white rounded-3xl p-6 shadow-md border border-rose-200/80">
+        <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold uppercase tracking-wider">Interactive Lab 6</span>
+        <h3 class="font-display text-xl font-bold text-slate-900 mt-1">Elastic Energy Density &amp; Glowing Wire Simulator</h3>
+        <p class="text-sm text-slate-500 mb-4">Stretch the wire and watch the shaded Stress–Strain triangle grow along with total stored energy U (Joules)!</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Wire Material</label>
+              <select id="sim6Mat" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 outline-none">
+                <option value="200">Steel (Y = 200 GPa)</option>
+                <option value="110">Copper (Y = 110 GPa)</option>
+                <option value="70">Aluminium (Y = 70 GPa)</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Stretching Force (F)</span>
+                <span class="font-mono text-rose-700"><span id="sim6FVal">4000</span> N</span>
+              </div>
+              <input id="sim6F" type="range" min="0" max="10000" step="100" value="4000" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Wire Length (L)</span>
+                <span class="font-mono text-rose-700"><span id="sim6LVal">2.0</span> m</span>
+              </div>
+              <input id="sim6L" type="range" min="1.0" max="5.0" step="0.5" value="2.0" class="w-full" />
+            </div>
+            <p class="text-[11px] text-slate-500">Cross-sectional area fixed at <span class="font-mono font-semibold">A = 0.5 cm² (5 × 10⁻⁵ m²)</span></p>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-white p-3 rounded-xl border border-slate-200">
+                <p class="text-[10px] uppercase font-bold text-slate-400">Energy Density (u)</p>
+                <p id="sim6uOut" class="font-mono text-sm sm:text-base font-bold text-rose-700">16.0 kJ/m³</p>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-slate-200">
+                <p class="text-[10px] uppercase font-bold text-slate-400">Total Energy (U)</p>
+                <p id="sim6UOut" class="font-mono text-sm sm:text-base font-bold text-orange-600">1.60 J</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 h-72 sm:h-80 bg-slate-900 rounded-2xl p-2 shadow-inner">
+            <canvas id="sim6Canvas" class="sim-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-life Applications -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">🏹</div>
+          <h4 class="font-display font-bold text-slate-900">Archery Bow &amp; Catapult</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Drawing a bowstring stores muscular work as elastic potential energy, which converts rapidly into the arrow's kinetic energy upon release.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">🚙</div>
+          <h4 class="font-display font-bold text-slate-900">Vehicle Shock Absorbers</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Coil springs absorb the kinetic energy of road bumps as elastic potential energy, keeping the ride smooth and protecting the chassis.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">⌚</div>
+          <h4 class="font-display font-bold text-slate-900">Mechanical Watches</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">A wound mainspring stores elastic potential energy and releases it steadily over hours to drive the watch gears accurately.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 7: APPLICATIONS OF ELASTIC BEHAVIOUR OF SOLIDS                  -->
+    <!-- =================================================================== -->
+    <section id="tab-apps" class="tab-panel space-y-6">
+      <div class="bg-gradient-to-br from-amber-500 to-orange-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="max-w-4xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider mb-2">NCERT Section 8.6</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Applications of Elastic Behaviour of Solids</h2>
+          <p class="text-amber-50 mt-2 text-sm sm:text-base leading-relaxed">
+            From designing 10-tonne crane ropes and I-shaped bridge girders to explaining why <strong>no mountain on Earth can be taller than ~10 km</strong>—elasticity governs structural engineering and geology alike!
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Core NCERT Applications Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- App 1: Crane Ropes -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2.5 mb-2">
+              <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">1</span>
+              <h3 class="font-display text-lg font-bold text-slate-900">Metallic Ropes of Heavy Cranes</h3>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-3">
+              To lift a load <span class="font-mono">W = Mg</span> without permanent deformation, stress must not exceed the yield strength <span class="font-mono">σ<sub>y</sub></span>:
+            </p>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 font-mono text-xs sm:text-sm font-bold text-amber-950 mb-3">
+              A ≥ Mg / σ<sub>y</sub>  → For 10 tonnes &amp; mild steel (σ<sub>y</sub> = 300 MPa):<br/>
+              A ≥ 3.3 × 10⁻⁴ m² ⇒ r ≈ 1 cm (With 10× safety factor: r ≈ 3 cm)
+            </div>
+            <p class="text-sm text-slate-600">
+              <strong>Why braided thin wires?</strong> A single solid steel rod of 3 cm radius would be too rigid to wind on a pulley. Braiding thin wires gives <strong>flexibility, strength, and ease of manufacture</strong>!
+            </p>
+          </div>
+        </div>
+
+        <!-- App 2: Bridge Beams & I-Section -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">2</span>
+            <h3 class="font-display text-lg font-bold text-slate-900">Bridge Beams, Buckling &amp; I-Girders</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-2">
+            A bar of length <span class="font-mono">l</span>, breadth <span class="font-mono">b</span>, and depth <span class="font-mono">d</span> loaded at its centre by weight <span class="font-mono">W</span> sags by:
+          </p>
+          <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3 text-center mb-3">
+            <div class="math-eq text-base font-bold text-indigo-900 justify-center">
+              <span>δ =</span>
+              <span class="frac"><span class="num">W · l³</span><span class="den">4 · b · d³ · Y</span></span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Since <span class="font-mono font-bold text-indigo-700">δ ∝ d⁻³</span>, increasing depth <strong>d</strong> cuts sagging drastically! However, a very thin, deep bar tends to sideways-bend (<strong>buckling</strong>). Hence engineers use an <strong>I-shaped cross-section</strong>—large load-bearing flanges, large depth, less weight, and lower cost!
+          </p>
+        </div>
+
+        <!-- App 3: Pillars with Distributed Ends -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-4 items-center">
+          <div class="flex-1">
+            <div class="flex items-center gap-2.5 mb-2">
+              <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">3</span>
+              <h3 class="font-display text-lg font-bold text-slate-900">Pillars with Distributed Ends</h3>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              In buildings and bridges, a pillar with <strong>distributed (flared) ends</strong> spreads the load over a wider area and supports much greater weight safely compared to a pillar with rounded/narrow ends (NCERT Fig. 8.8).
+            </p>
+          </div>
+          <!-- Mini SVG Fig 8.7 & 8.8 -->
+          <svg viewBox="0 0 180 120" class="w-40 shrink-0 bg-slate-50 rounded-2xl border border-slate-200 p-1">
+            <!-- I-Beam -->
+            <path d="M 20 18 H 65 V 30 H 49 V 90 H 65 V 102 H 20 V 90 H 36 V 30 H 20 Z" fill="#6366f1" fill-opacity="0.25" stroke="#4f46e5" stroke-width="2" />
+            <text x="42" y="116" text-anchor="middle" font-size="9" font-weight="700" fill="#312e81">I-Section</text>
+            <!-- Distributed Pillar -->
+            <polygon points="105,18 165,18 148,35 122,35" fill="#10b981" fill-opacity="0.3" stroke="#059669" stroke-width="2" />
+            <rect x="122" y="35" width="26" height="50" fill="#10b981" fill-opacity="0.2" stroke="#059669" stroke-width="2" />
+            <polygon points="122,85 148,85 165,102 105,102" fill="#10b981" fill-opacity="0.3" stroke="#059669" stroke-width="2" />
+            <text x="135" y="116" text-anchor="middle" font-size="9" font-weight="700" fill="#065f46">Flared Pillar</text>
+          </svg>
+        </div>
+
+        <!-- App 4: Maximum Height of a Mountain -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold">4</span>
+            <h3 class="font-display text-lg font-bold text-slate-900">Why Max Mountain Height on Earth ≈ 10 km?</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-2">
+            Because a mountain's sides are free, its base experiences a vertical shearing stress <span class="font-mono font-semibold">≈ hρg</span>. This must stay below the elastic shear limit of rock (<span class="font-mono">30 × 10⁷ N m⁻²</span>):
+          </p>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 font-mono text-xs sm:text-sm font-bold text-rose-950">
+            h<sub>max</sub> = (30 × 10⁷) / (3 × 10³ kg m⁻³ × 10 m s⁻²) = 10 km!
+          </div>
+          <p class="text-xs text-slate-500 mt-2">That's why Mt. Everest (8.85 km) is near Earth's physical limit—taller mountains would cause base rock to flow!</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SIMULATION 7: Engineering Lab (Beam Sag + Planet Mountain Limit) -->
+      <div class="bg-white rounded-3xl p-6 shadow-md border border-amber-200/80">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider">Interactive Lab 7</span>
+            <h3 class="font-display text-xl font-bold text-slate-900 mt-1">Structural Engineering &amp; Planetary Mountain Lab</h3>
+          </div>
+          <div class="flex gap-2">
+            <button id="sim7ModeBeam" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white shadow-sm transition">Bridge Beam Sag (δ)</button>
+            <button id="sim7ModeMtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Mountain Height Limit</button>
+          </div>
+        </div>
+
+        <!-- Mode A: Beam Sag Controls & Canvas -->
+        <div id="sim7BeamPanel" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-3.5 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Central Load (W)</span><span class="font-mono text-amber-700"><span id="sim7WVal">50</span> kN</span>
+              </div>
+              <input id="sim7W" type="range" min="10" max="200" value="50" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Beam Span (l)</span><span class="font-mono text-amber-700"><span id="sim7LVal">6.0</span> m</span>
+              </div>
+              <input id="sim7L" type="range" min="2" max="12" step="0.5" value="6" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Breadth (b)</span><span class="font-mono text-amber-700"><span id="sim7BVal">15</span> cm</span>
+              </div>
+              <input id="sim7B" type="range" min="5" max="30" value="15" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Depth (d) — Notice d³ effect!</span><span class="font-mono text-indigo-700"><span id="sim7DVal">25</span> cm</span>
+              </div>
+              <input id="sim7D" type="range" min="10" max="50" value="25" class="w-full" />
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center justify-between">
+              <div>
+                <p class="text-[10px] uppercase font-bold text-slate-400">Calculated Sag (Steel, Y = 200 GPa)</p>
+                <p id="sim7SagOut" class="font-mono text-lg font-bold text-amber-700">5.76 mm</p>
+              </div>
+              <span id="sim7BuckleTag" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Stable</span>
+            </div>
+          </div>
+          <div class="lg:col-span-7 h-72 sm:h-80 bg-slate-900 rounded-2xl p-2 shadow-inner">
+            <canvas id="sim7BeamCanvas" class="sim-canvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Mode B: Mountain Height on Different Planets -->
+        <div id="sim7MtnPanel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Since <span class="font-mono font-bold">h<sub>max</sub> = σ<sub>limit</sub> / (ρ · g)</span>, lowering gravity <span class="font-mono">g</span> allows much taller mountains! That's why Mars has Olympus Mons (~22 km)!
+            </p>
+            <div class="grid grid-cols-3 gap-2">
+              <button data-g="9.8" data-name="Earth" class="sim7-planet px-2.5 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white">🌍 Earth (9.8)</button>
+              <button data-g="3.7" data-name="Mars" class="sim7-planet px-2.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700">🔴 Mars (3.7)</button>
+              <button data-g="24.8" data-name="Super-Earth" class="sim7-planet px-2.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700">🪐 Heavy (24.8)</button>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Surface Gravity (g)</span><span class="font-mono text-amber-700"><span id="sim7GVal">9.8</span> m/s²</span>
+              </div>
+              <input id="sim7G" type="range" min="2.0" max="25.0" step="0.1" value="9.8" class="w-full" />
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 text-center">
+              <p class="text-xs uppercase font-bold text-slate-400">Maximum Possible Mountain Height</p>
+              <p id="sim7HOut" class="font-mono text-2xl font-extrabold text-rose-600 mt-1">10.2 km</p>
+              <p class="text-[11px] text-slate-500 mt-1">Using rock shear limit 30 × 10⁷ Pa &amp; ρ = 3000 kg/m³</p>
+            </div>
+          </div>
+          <div class="lg:col-span-7 h-72 sm:h-80 bg-slate-900 rounded-2xl p-2 shadow-inner">
+            <canvas id="sim7MtnCanvas" class="sim-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 8: PRACTICE QUESTIONS WITH STEP-BY-STEP SOLUTIONS               -->
+    <!-- =================================================================== -->
+    <section id="tab-practice" class="tab-panel space-y-6">
+      <div class="bg-gradient-to-br from-slate-800 to-indigo-900 rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider mb-2">Classroom Problem Solving</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Practice Questions &amp; Detailed Solutions</h2>
+          <p class="text-slate-200 mt-1 text-sm sm:text-base">7 handpicked NCERT-aligned numerical &amp; conceptual problems covering all topics in this module.</p>
+        </div>
+        <button id="toggleAllSolBtn" class="shrink-0 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-sm font-bold transition">
+          Expand All Solutions
+        </button>
+      </div>
+
+      <div id="practiceList" class="space-y-4">
+        <!-- Populated cleanly via JS -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 9: GAMIFIED QUIZ ARENA                                          -->
+    <!-- =================================================================== -->
+    <section id="tab-quiz" class="tab-panel space-y-6">
+      <div class="bg-gradient-to-br from-amber-500 via-orange-500 to-rose-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-2">Interactive Classroom Challenge</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold">🏆 Modulus Master Quiz Arena</h2>
+            <p class="text-amber-50 mt-1 text-sm sm:text-base">Test your mastery of Chapter 8! Build streaks for bonus points and unlock your Physics Rank.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl px-4 py-2 text-center">
+              <p class="text-[10px] uppercase font-bold tracking-wider text-amber-100">Score</p>
+              <p id="quizScore" class="font-mono text-xl font-extrabold">0</p>
+            </div>
+            <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl px-4 py-2 text-center">
+              <p class="text-[10px] uppercase font-bold tracking-wider text-amber-100">Streak 🔥</p>
+              <p id="quizStreak" class="font-mono text-xl font-extrabold">0</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Stage Container -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 max-w-4xl mx-auto">
+        <!-- Progress Bar -->
+        <div class="mb-6">
+          <div class="flex justify-between text-xs font-bold text-slate-500 mb-1.5">
+            <span id="quizProgressText">Question 1 of 10</span>
+            <span id="quizTopicBadge" class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Elastic Moduli</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="quizProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-amber-500 rounded-full transition-all duration-300" style="width: 10%"></div>
+          </div>
+        </div>
+
+        <!-- Active Question Card -->
+        <div id="quizQuestionArea">
+          <h3 id="quizQuestionText" class="font-display text-lg sm:text-xl font-bold text-slate-900 mb-5 leading-snug">
+            Loading question...
+          </h3>
+          <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Options injected dynamically -->
+          </div>
+          <!-- Feedback Box -->
+          <div id="quizFeedback" class="hidden mt-5 p-4 rounded-2xl border text-sm leading-relaxed"></div>
+          <div class="mt-6 flex justify-end">
+            <button id="quizNextBtn" class="hidden px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition">
+              Next Question →
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Final Results Screen -->
+        <div id="quizResultArea" class="hidden text-center py-6 space-y-5">
+          <div id="quizTrophyEmoji" class="text-6xl">🏆</div>
+          <div>
+            <p class="text-xs uppercase tracking-widest font-bold text-indigo-600">Challenge Complete!</p>
+            <h3 id="quizRankTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Modulus Master!</h3>
+            <p id="quizSummaryText" class="text-slate-600 mt-2 text-sm sm:text-base"></p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+              <p class="text-[11px] font-bold text-slate-400 uppercase">Correct</p>
+              <p id="resCorrect" class="font-mono text-xl font-extrabold text-emerald-600">0/10</p>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+              <p class="text-[11px] font-bold text-slate-400 uppercase">Total Points</p>
+              <p id="resScore" class="font-mono text-xl font-extrabold text-indigo-600">0</p>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+              <p class="text-[11px] font-bold text-slate-400 uppercase">Best Streak</p>
+              <p id="resBestStreak" class="font-mono text-xl font-extrabold text-amber-600">0</p>
+            </div>
+          </div>
+          <button id="quizRestartBtn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold shadow-md transition">
+            🔄 Play Again
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER WITH CREATION CREDITS                                          -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
+      <p>NCERT Class 11 Physics • Chapter 8: <strong>Mechanical Properties of Solids</strong></p>
+      <p class="font-semibold text-slate-700">
+        Designed &amp; Created by <span class="text-indigo-700 font-bold">Hrishikesh M (PGT Physics)</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE SIMULATIONS, PRACTICE Q&A & GAMIFIED QUIZ LOGIC           -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+       * 1. SOUND ENGINE (Web Audio API - zero external URLs)
+       * ------------------------------------------------------------------- */
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function playTone(freq, duration, type = 'sine', vol = 0.12) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) { /* Ignore audio errors if blocked */ }
+      }
+
+      function playCorrectSound() {
+        playTone(523.25, 0.12, 'triangle', 0.14);
+        setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.14), 90);
+        setTimeout(() => playTone(783.99, 0.22, 'triangle', 0.14), 180);
+      }
+
+      function playWrongSound() {
+        playTone(220, 0.18, 'sawtooth', 0.08);
+        setTimeout(() => playTone(185, 0.25, 'sawtooth', 0.08), 140);
+      }
+
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById('soundOnIcon').classList.toggle('hidden', !soundEnabled);
+        document.getElementById('soundOffIcon').classList.toggle('hidden', soundEnabled);
+      });
+
+      /* -------------------------------------------------------------------
+       * 1B. LIGHT / DARK THEME TOGGLE SWITCH
+       * ------------------------------------------------------------------- */
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeToggleKnob = document.getElementById('themeToggleKnob');
+      let isDarkMode = false;
+
+      function applyTheme(dark) {
+        isDarkMode = Boolean(dark);
+        document.documentElement.classList.toggle('dark', isDarkMode);
+        if (themeToggleBtn) {
+          themeToggleBtn.setAttribute('aria-checked', String(isDarkMode));
+        }
+        if (themeToggleKnob) {
+          themeToggleKnob.classList.toggle('translate-x-5', isDarkMode);
+          themeToggleKnob.classList.toggle('translate-x-0.5', !isDarkMode);
+          themeToggleKnob.classList.toggle('bg-cyan-300', isDarkMode);
+          themeToggleKnob.classList.toggle('bg-amber-300', !isDarkMode);
+        }
+        try {
+          localStorage.setItem('physicsEbookTheme', isDarkMode ? 'dark' : 'light');
+        } catch (e) { /* Ignore storage restrictions in sandboxed iframes */ }
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('physicsEbookTheme');
+        if (savedTheme === 'dark') {
+          applyTheme(true);
+        }
+      } catch (e) { /* Ignore storage errors */ }
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => applyTheme(!isDarkMode));
+      }
+
+      /* -------------------------------------------------------------------
+       * 2. CANVAS RESIZE HELPER (Retina crispness & responsive sizing)
+       * ------------------------------------------------------------------- */
+      function setupCanvas(canvas) {
+        if (!canvas) return null;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return null;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w: rect.width, h: rect.height };
+      }
+
+      /* -------------------------------------------------------------------
+       * 3. TAB SWITCHING ENGINE
+       * ------------------------------------------------------------------- */
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      let currentTab = 'tab-moduli';
+
+      function activateTab(tabId) {
+        currentTab = tabId;
+        tabPanels.forEach(p => p.classList.toggle('active', p.id === tabId));
+        tabBtns.forEach(btn => {
+          const isTarget = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', isTarget);
+          if (btn.dataset.tab === 'tab-quiz') {
+            btn.className = isTarget
+              ? 'tab-btn active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-amber-500 text-white shadow-sm'
+              : 'tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200';
+          } else {
+            btn.className = isTarget
+              ? 'tab-btn active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm'
+              : 'tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:bg-slate-100';
+          }
+        });
+        // Redraw active tab canvas after layout settles
+        requestAnimationFrame(() => redrawActiveSim());
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+      });
+
+      /* -------------------------------------------------------------------
+       * 4. SIMULATION 1: ELASTIC MODULI & SLOPE EXPLORER
+       * ------------------------------------------------------------------- */
+      const sim1Materials = {
+        steel: { name: 'Steel', E: 200, color: '#38bdf8' },
+        copper: { name: 'Copper', E: 110, color: '#fb923c' },
+        aluminium: { name: 'Aluminium', E: 70, color: '#a78bfa' },
+        wood: { name: 'Wood', E: 13, color: '#34d399' }
+      };
+      let sim1Selected = 'steel';
+
+      function drawSim1() {
+        const res = setupCanvas(document.getElementById('sim1Canvas'));
+        if (!res) return;
+        const { ctx, w, h } = res;
+        const stressMPa = Number(document.getElementById('sim1StressSlider').value);
+        const mat = sim1Materials[sim1Selected];
+        const strainPct = (stressMPa / (mat.E * 1000)) * 100;
+
+        document.getElementById('sim1StressVal').textContent = stressMPa;
+        document.getElementById('sim1ModulusOut').textContent = mat.E + ' GPa';
+        document.getElementById('sim1StrainOut').textContent = strainPct.toFixed(4) + '%';
+        document.getElementById('sim1Insight').innerHTML =
+          `For <strong>${stressMPa} MPa</strong> stress, <strong>${mat.name}</strong> (k = ${mat.E} GPa) develops <strong>${strainPct.toFixed(4)}%</strong> strain. Higher slope = stiffer &amp; more elastic!`;
+
+        ctx.clearRect(0, 0, w, h);
+        // Split canvas: Left = Stress-Strain Graph, Right = Animated Bar
+        const padL = 52, padB = 40, padT = 26, graphW = w * 0.62 - padL;
+        const graphH = h - padT - padB;
+
+        // Grid
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.15)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= 4; i++) {
+          const y = padT + (graphH * i) / 4;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + graphW, y); ctx.stroke();
+        }
+
+        // Axes
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT);
+        ctx.lineTo(padL, padT + graphH);
+        ctx.lineTo(padL + graphW, padT + graphH);
+        ctx.stroke();
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '600 11px Inter';
+        ctx.fillText('Stress (MPa)', 10, padT - 8);
+        ctx.fillText('Strain (%) →', padL + graphW - 65, h - 10);
+
+        // Max strain scale = 0.8% (Wood at 100 MPa is ~0.77%)
+        const maxStrain = 0.8;
+        const maxStress = 100;
+
+        // Draw all 4 material lines for comparison
+        Object.entries(sim1Materials).forEach(([key, m]) => {
+          const isSel = key === sim1Selected;
+          const endStrain = Math.min(maxStrain, (maxStress / (m.E * 1000)) * 100);
+          const endStress = (endStrain / 100) * m.E * 1000;
+          const x2 = padL + (endStrain / maxStrain) * graphW;
+          const y2 = padT + graphH - (endStress / maxStress) * graphH;
+
+          ctx.strokeStyle = isSel ? m.color : 'rgba(148,163,184,0.3)';
+          ctx.lineWidth = isSel ? 3.5 : 1.5;
+          ctx.beginPath();
+          ctx.moveTo(padL, padT + graphH);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+
+          ctx.fillStyle = isSel ? m.color : '#64748b';
+          ctx.font = isSel ? '700 11px Inter' : '500 10px Inter';
+          ctx.fillText(m.name, Math.min(x2 + 4, padL + graphW - 40), Math.max(y2 + 4, padT + 12));
+        });
+
+        // Current operating point
+        const px = padL + Math.min(1, strainPct / maxStrain) * graphW;
+        const py = padT + graphH - (stressMPa / maxStress) * graphH;
+        ctx.fillStyle = mat.color;
+        ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+
+        // Right side: Visual Rod Stretch
+        const barAreaX = w * 0.68;
+        const barW = Math.min(46, w * 0.14);
+        const baseBarH = h * 0.48;
+        const stretchPx = Math.min(h * 0.25, strainPct * 90);
+        const barX = barAreaX + (w * 0.28 - barW) / 2;
+
+        // Top support
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(barX - 20, 22, barW + 40, 10);
+
+        // Bar body
+        ctx.fillStyle = mat.color;
+        ctx.fillRect(barX, 32, barW, baseBarH + stretchPx);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(barX, 32, barW, baseBarH + stretchPx);
+
+        // Original length marker
+        ctx.strokeStyle = '#f87171';
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(barX - 16, 32 + baseBarH);
+        ctx.lineTo(barX + barW + 16, 32 + baseBarH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Force arrow
+        if (stressMPa > 0) {
+          const arrowStartY = 32 + baseBarH + stretchPx;
+          const arrowLen = 18 + (stressMPa / 100) * 28;
+          ctx.strokeStyle = '#f43f5e';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(barX + barW / 2, arrowStartY);
+          ctx.lineTo(barX + barW / 2, arrowStartY + arrowLen);
+          ctx.stroke();
+          ctx.fillStyle = '#f43f5e';
+          ctx.beginPath();
+          ctx.moveTo(barX + barW / 2, arrowStartY + arrowLen + 7);
+          ctx.lineTo(barX + barW / 2 - 6, arrowStartY + arrowLen - 2);
+          ctx.lineTo(barX + barW / 2 + 6, arrowStartY + arrowLen - 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '700 11px JetBrains Mono';
+        ctx.textAlign = 'center';
+        ctx.fillText(mat.name, barX + barW / 2, h - 10);
+        ctx.textAlign = 'left';
+      }
+
+      document.querySelectorAll('.sim1-mat').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sim1Selected = btn.dataset.mat;
+          document.querySelectorAll('.sim1-mat').forEach(b => {
+            const active = b.dataset.mat === sim1Selected;
+            b.className = active
+              ? 'sim1-mat px-3 py-2 rounded-xl text-xs font-bold border-2 border-indigo-600 bg-indigo-600 text-white transition'
+              : 'sim1-mat px-3 py-2 rounded-xl text-xs font-bold border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-300 transition';
+          });
+          drawSim1();
+        });
+      });
+      document.getElementById('sim1StressSlider').addEventListener('input', drawSim1);
+
+      /* -------------------------------------------------------------------
+       * 5. SIMULATION 2: YOUNG'S MODULUS TENSILE TESTING RIG
+       * ------------------------------------------------------------------- */
+      const sim2Mats = {
+        steel: { name: 'Steel', Y: 200e9, sy: 250e6, color: '#60a5fa' },
+        copper: { name: 'Copper', Y: 110e9, sy: 200e6, color: '#fb923c' },
+        aluminium: { name: 'Aluminium', Y: 70e9, sy: 95e6, color: '#cbd5e1' },
+        bone: { name: 'Bone', Y: 9.4e9, sy: 170e6, color: '#fef3c7' },
+        wood: { name: 'Wood', Y: 13e9, sy: 50e6, color: '#d97706' }
+      };
+
+      function drawSim2() {
+        const res = setupCanvas(document.getElementById('sim2Canvas'));
+        if (!res) return;
+        const { ctx, w, h } = res;
+        const mat = sim2Mats[document.getElementById('sim2Mat').value];
+        const FkN = Number(document.getElementById('sim2F').value);
+        const L = Number(document.getElementById('sim2L').value);
+        const rMm = Number(document.getElementById('sim2R').value);
+
+        document.getElementById('sim2FVal').textContent = FkN;
+        document.getElementById('sim2LVal').textContent = L.toFixed(1);
+        document.getElementById('sim2RVal').textContent = rMm;
+
+        const F = FkN * 1000;
+        const r = rMm * 1e-3;
+        const A = Math.PI * r * r;
+        const stress = F / A;
+        const dL = (stress * L) / mat.Y;
+        const strain = dL / L;
+
+        document.getElementById('sim2StressOut').textContent = (stress / 1e6).toFixed(1) + ' MPa';
+        document.getElementById('sim2DLOut').textContent = (dL * 1000).toFixed(2) + ' mm';
+        document.getElementById('sim2StrainOut').textContent = (strain * 100).toFixed(3) + '%';
+
+        const statusEl = document.getElementById('sim2Status');
+        const exceeded = stress > mat.sy;
+        if (exceeded) {
+          statusEl.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-50 text-rose-800 border border-rose-300';
+          statusEl.textContent = `⚠️ Warning: Stress (${(stress/1e6).toFixed(0)} MPa) exceeds Yield Limit (${(mat.sy/1e6).toFixed(0)} MPa)! Permanent deformation!`;
+        } else {
+          statusEl.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200';
+          statusEl.textContent = `✅ Safe Elastic Region (Limit: ${(mat.sy/1e6).toFixed(0)} MPa)`;
+        }
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Draw Testing Frame
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(30, 18, w - 60, 14);
+        ctx.fillRect(36, 32, 12, h - 50);
+        ctx.fillRect(w - 48, 32, 12, h - 50);
+
+        const cx = w * 0.36;
+        const rodW = Math.max(12, rMm * 2.2);
+        const baseH = 70 + (L / 4.0) * 95;
+        const visualStretch = Math.min(55, dL * 1000 * 6);
+
+        // Unstretched ghost
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.setLineDash([4, 4]);
+        ctx.strokeRect(cx - rodW / 2, 32, rodW, baseH);
+        ctx.setLineDash([]);
+
+        // Stretched rod
+        const grad = ctx.createLinearGradient(cx - rodW / 2, 0, cx + rodW / 2, 0);
+        grad.addColorStop(0, exceeded ? '#ef4444' : mat.color);
+        grad.addColorStop(0.5, '#ffffff');
+        grad.addColorStop(1, exceeded ? '#b91c1c' : mat.color);
+        ctx.fillStyle = grad;
+        ctx.fillRect(cx - rodW / 2, 32, rodW, baseH + visualStretch);
+
+        // Load weight block
+        const loadY = 32 + baseH + visualStretch;
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(cx - 26, loadY, 52, 26);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 11px JetBrains Mono';
+        ctx.textAlign = 'center';
+        ctx.fillText(FkN + ' kN', cx, loadY + 17);
+
+        // Magnifier readout on right
+        const mx = w * 0.72, my = h * 0.5;
+        const mr = Math.min(72, w * 0.18, h * 0.34);
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '700 10px Inter';
+        ctx.fillText('MICROMETER VIEW', mx, my - mr * 0.52);
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = '700 16px JetBrains Mono';
+        ctx.fillText('ΔL = ' + (dL * 1000).toFixed(2) + ' mm', mx, my + 4);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '600 11px JetBrains Mono';
+        ctx.fillText('L = ' + L.toFixed(1) + ' m', mx, my + 26);
+        ctx.textAlign = 'left';
+      }
+
+      ['sim2Mat', 'sim2F', 'sim2L', 'sim2R'].forEach(id => {
+        document.getElementById(id).addEventListener('input', drawSim2);
+      });
+      document.getElementById('sim2PresetBtn').addEventListener('click', () => {
+        document.getElementById('sim2Mat').value = 'steel';
+        document.getElementById('sim2F').value = 100;
+        document.getElementById('sim2L').value = 1.0;
+        document.getElementById('sim2R').value = 10;
+        drawSim2();
+      });
+
+      /* -------------------------------------------------------------------
+       * 6. SIMULATION 3: SHEAR MODULUS LAB
+       * ------------------------------------------------------------------- */
+      const sim3Mats = {
+        lead: { name: 'Lead', G: 5.6e9, color: '#94a3b8' },
+        wood: { name: 'Wood', G: 10e9, color: '#d97706' },
+        aluminium: { name: 'Aluminium', G: 25e9, color: '#cbd5e1' },
+        copper: { name: 'Copper', G: 42e9, color: '#fb923c' },
+        steel: { name: 'Steel', G: 84e9, color: '#38bdf8' },
+        tungsten: { name: 'Tungsten', G: 150e9, color: '#a78bfa' }
+      };
+
+      function drawSim3() {
+        const res = setupCanvas(document.getElementById('sim3Canvas'));
+        if (!res) return;
+        const { ctx, w, h } = res;
+        const mat = sim3Mats[document.getElementById('sim3Mat').value];
+        const FkN = Number(document.getElementById('sim3F').value);
+        const L = Number(document.getElementById('sim3L').value);
+        const A = Number(document.getElementById('sim3A').value);
+
+        document.getElementById('sim3FVal').textContent = FkN;
+        document.getElementById('sim3LVal').textContent = L.toFixed(2);
+        document.getElementById('sim3AVal').textContent = A.toFixed(2);
+
+        const stress = (FkN * 1000) / A;
+        const thetaRad = stress / mat.G;
+        const dx = thetaRad * L;
+        const thetaDeg = (thetaRad * 180) / Math.PI;
+
+        document.getElementById('sim3StressOut').textContent = (stress / 1e6).toFixed(2) + ' MPa';
+        document.getElementById('sim3DxOut').textContent = (dx * 1000).toFixed(3) + ' mm';
+        document.getElementById('sim3ThetaOut').textContent = thetaDeg.toFixed(4) + '°';
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Floor
+        const floorY = h - 42;
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(30, floorY, w - 60, 18);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '700 10px Inter';
+        ctx.textAlign = 'center';
+        ctx.fillText('RIVETED FIXED FLOOR', w / 2, floorY + 13);
+
+        // Block dimensions
+        const blockW = Math.min(180, w * 0.36);
+        const blockH = 70 + L * 100;
+        const x0 = w * 0.44 - blockW / 2;
+        const topY = floorY - blockH;
+        // Exaggerate visual tilt clearly for classroom visibility
+        const visualShift = Math.min(95, dx * 1000 * 140);
+
+        // Original ghost outline
+        ctx.strokeStyle = 'rgba(148,163,184,0.4)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([5, 4]);
+        ctx.strokeRect(x0, topY, blockW, blockH);
+        ctx.setLineDash([]);
+
+        // Sheared block
+        ctx.fillStyle = mat.color;
+        ctx.globalAlpha = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(x0, floorY);
+        ctx.lineTo(x0 + blockW, floorY);
+        ctx.lineTo(x0 + blockW + visualShift, topY);
+        ctx.lineTo(x0 + visualShift, topY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Tangential force arrow
+        if (FkN > 0) {
+          const fx = x0 + blockW + visualShift;
+          ctx.strokeStyle = '#f43f5e';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.moveTo(fx, topY);
+          ctx.lineTo(fx + 52, topY);
+          ctx.stroke();
+          ctx.fillStyle = '#f43f5e';
+          ctx.beginPath();
+          ctx.moveTo(fx + 58, topY);
+          ctx.lineTo(fx + 48, topY - 6);
+          ctx.lineTo(fx + 48, topY + 6);
+          ctx.fill();
+          ctx.fillStyle = '#fda4af';
+          ctx.font = '700 12px JetBrains Mono';
+          ctx.fillText('F = ' + FkN + ' kN', fx + 34, topY - 12);
+        }
+
+        // Delta x indicator
+        if (visualShift > 2) {
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(x0, topY - 14);
+          ctx.lineTo(x0 + visualShift, topY - 14);
+          ctx.stroke();
+          ctx.fillStyle = '#fde68a';
+          ctx.font = '700 11px JetBrains Mono';
+          ctx.fillText('Δx (magnified)', x0 + visualShift / 2, topY - 22);
+        }
+        ctx.textAlign = 'left';
+      }
+
+      ['sim3Mat', 'sim3F', 'sim3L', 'sim3A'].forEach(id => {
+        document.getElementById(id).addEventListener('input', drawSim3);
+      });
+
+      /* -------------------------------------------------------------------
+       * 7. SIMULATION 4: BULK MODULUS DEEP-SEA CHAMBER
+       * ------------------------------------------------------------------- */
+      const sim4Mats = {
+        water: { name: 'Water', B: 2.2e9, color: '#38bdf8' },
+        ethanol: { name: 'Ethanol', B: 0.9e9, color: '#818cf8' },
+        glass: { name: 'Glass', B: 37e9, color: '#e2e8f0' },
+        steel: { name: 'Steel', B: 160e9, color: '#94a3b8' },
+        air: { name: 'Air Bubble', B: 1.0e5, color: '#fde047' }
+      };
+
+      function drawSim4() {
+        const res = setupCanvas(document.getElementById('sim4Canvas'));
+        if (!res) return;
+        const { ctx, w, h } = res;
+        const mat = sim4Mats[document.getElementById('sim4Mat').value];
+        const depth = Number(document.getElementById('sim4Depth').value);
+        document.getElementById('sim4DepthVal').textContent = depth;
+
+        // Pressure p = h * rho * g (using NCERT Ex 8.5 values: rho=1000, g=10)
+        const p = depth * 1000 * 10; // Pa
+        const fracComp = Math.min(0.95, p / mat.B);
+        const k = 1 / mat.B;
+
+        document.getElementById('sim4POut').textContent = (p / 1e6).toFixed(1) + ' MPa';
+        document.getElementById('sim4CompOut').textContent = (fracComp * 100).toFixed(fracComp < 0.001 ? 4 : 2) + '%';
+        document.getElementById('sim4KOut').textContent = k.toExponential(2) + ' Pa⁻¹';
+
+        // Ocean depth gradient background
+        const depthRatio = depth / 11000;
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+        bgGrad.addColorStop(0, `rgb(${Math.round(14 - depthRatio * 10)}, ${Math.round(65 - depthRatio * 45)}, ${Math.round(115 - depthRatio * 70)})`);
+        bgGrad.addColorStop(1, '#020617');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        const cx = w * 0.5, cy = h * 0.52;
+        const origR = Math.min(w, h) * 0.30;
+        // Visual radius shrinkage (exaggerated slightly for solids/liquids so students see the effect)
+        const visualShrink = mat.name === 'Air Bubble'
+          ? Math.min(0.78, Math.pow(fracComp, 0.25) * 0.78)
+          : Math.min(0.35, fracComp * 8);
+        const currR = Math.max(14, origR * (1 - visualShrink));
+
+        // Original dashed sphere
+        ctx.strokeStyle = 'rgba(224, 242, 254, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.arc(cx, cy, origR, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Compressed sphere
+        const sGrad = ctx.createRadialGradient(cx - currR * 0.3, cy - currR * 0.3, currR * 0.1, cx, cy, currR);
+        sGrad.addColorStop(0, '#ffffff');
+        sGrad.addColorStop(0.5, mat.color);
+        sGrad.addColorStop(1, '#0f172a');
+        ctx.fillStyle = sGrad;
+        ctx.beginPath(); ctx.arc(cx, cy, currR, 0, Math.PI * 2); ctx.fill();
+
+        // 8 radial pressure arrows
+        const arrowLen = 14 + depthRatio * 26;
+        if (depth > 0) {
+          for (let i = 0; i < 8; i++) {
+            const ang = (i * Math.PI) / 4;
+            const x1 = cx + Math.cos(ang) * (origR + arrowLen + 8);
+            const y1 = cy + Math.sin(ang) * (origR + arrowLen + 8);
+            const x2 = cx + Math.cos(ang) * (origR + 8);
+            const y2 = cy + Math.sin(ang) * (origR + 8);
+            ctx.strokeStyle = '#f43f5e';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+            ctx.fillStyle = '#f43f5e';
+            ctx.beginPath(); ctx.arc(x2, y2, 3.5, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        // Depth label
+        ctx.fillStyle = '#e0f2fe';
+        ctx.font = '700 12px JetBrains Mono';
+        ctx.fillText(`Depth: ${depth} m | p = ${(p/1e6).toFixed(1)} MPa`, 16, 24);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 11px Inter';
+        if (currR > 26) ctx.fillText(mat.name, cx, cy + 4);
+        ctx.textAlign = 'left';
+      }
+
+      ['sim4Mat', 'sim4Depth'].forEach(id => {
+        document.getElementById(id).addEventListener('input', drawSim4);
+      });
+
+      /* -------------------------------------------------------------------
+       * 8. SIMULATION 5: POISSON'S RATIO DUAL VIEW
+       * ------------------------------------------------------------------- */
+      function drawSim5() {
+        const res = setupCanvas(document.getElementById('sim5Canvas'));
+        if (!res) return;
+        const { ctx, w, h } = res;
+        const nu = Number(document.getElementById('sim5Mat').value);
+        const longStrainPct = Number(document.getElementById('sim5Strain').value);
+        const latStrainPct = nu * longStrainPct;
+
+        document.getElementById('sim5StrainVal').textContent = longStrainPct;
+        document.getElementById('sim5LatOut').textContent = latStrainPct.toFixed(2) + '%';
+        document.getElementById('sim5NuOut').textContent = nu.toFixed(2);
+        document.getElementById('sim5Note').innerHTML = nu === 0
+          ? `<strong>Cork (ν = 0):</strong> Even when stretched by ${longStrainPct}%, its diameter does NOT shrink! Zero lateral strain.`
+          : `Stretched by <strong>${longStrainPct}%</strong>, the diameter contracts by <strong>${latStrainPct.toFixed(2)}%</strong> (Ratio = ${nu.toFixed(2)}).`;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Left: Side View
+        const x0 = 28;
+        const origL = w * 0.42;
+        const origD = 64;
+        const newL = origL * (1 + longStrainPct / 100);
+        const newD = origD * (1 - latStrainPct / 100);
+        const midY = h * 0.5;
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '700 11px Inter';
+        ctx.fillText('SIDE VIEW (Elongation & Thinning)', x0, 24);
+
+        // Fixed wall
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(x0 - 10, midY - 55, 10, 110);
+
+        // Original dashed box
+        ctx.strokeStyle = 'rgba(148,163,184,0.45)';
+        ctx.setLineDash([5, 4]);
+        ctx.strokeRect(x0, midY - origD / 2, origL, origD);
+        ctx.setLineDash([]);
+
+        // Stretched cylinder
+        const grad = ctx.createLinearGradient(0, midY - newD / 2, 0, midY + newD / 2);
+        grad.addColorStop(0, '#7c3aed');
+        grad.addColorStop(0.5, '#ddd6fe');
+        grad.addColorStop(1, '#5b21b6');
+        ctx.fillStyle = grad;
+        ctx.fillRect(x0, midY - newD / 2, newL, newD);
+
+        // Right: Cross-Section View
+        const cx = w * 0.82, cy = midY;
+        const origR = Math.min(48, w * 0.11);
+        const newR = origR * (1 - latStrainPct / 100);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.textAlign = 'center';
+        ctx.fillText('CROSS-SECTION', cx, 24);
+
+        ctx.strokeStyle = 'rgba(148,163,184,0.5)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.arc(cx, cy, origR, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = 'rgba(167, 139, 250, 0.75)';
+        ctx.beginPath(); ctx.arc(cx, cy, newR, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#c4b5fd'; ctx.lineWidth = 2; ctx.stroke();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 11px JetBrains Mono';
+        ctx.fillText(`d' = ${(100 - latStrainPct).toFixed(1)}% d`, cx, cy + origR + 24);
+        ctx.textAlign = 'left';
+      }
+
+      ['sim5Mat', 'sim5Strain'].forEach(id => {
+        document.getElementById(id).addEventListener('input', drawSim5);
+      });
+
+      /* -------------------------------------------------------------------
+       * 9. SIMULATION 6: ELASTIC POTENTIAL ENERGY & AREA UNDER CURVE
+       * ------------------------------------------------------------------- */
+      function drawSim6() {
+        const res = setupCanvas(document.getElementById('sim6Canvas'));
+        if (!res) return;
+        const { ctx, w, h } = res;
+        const YGPa = Number(document.getElementById('sim6Mat').value);
+        const F = Number(document.getElementById('sim6F').value);
+        const L = Number(document.getElementById('sim6L').value);
+
+        document.getElementById('sim6FVal').textContent = F;
+        document.getElementById('sim6LVal').textContent = L.toFixed(1);
+
+        const A = 5e-5; // 0.5 cm^2
+        const Y = YGPa * 1e9;
+        const stress = F / A; // Pa
+        const strain = stress / Y;
+        const u = 0.5 * stress * strain; // J/m^3
+        const U = u * A * L; // J
+
+        document.getElementById('sim6uOut').textContent = (u / 1000).toFixed(1) + ' kJ/m³';
+        document.getElementById('sim6UOut').textContent = U.toFixed(2) + ' J';
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Left: Live Stress-Strain Triangle
+        const padL = 50, padB = 36, padT = 26;
+        const gW = w * 0.58 - padL, gH = h - padT - padB;
+
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT);
+        ctx.lineTo(padL, padT + gH);
+        ctx.lineTo(padL + gW, padT + gH);
+        ctx.stroke();
+
+        const maxStress = 200e6; // 200 MPa at F=10kN
+        const maxStrain = maxStress / 70e9; // max at Aluminium
+        const px = padL + Math.min(1, strain / maxStrain) * gW;
+        const py = padT + gH - Math.min(1, stress / maxStress) * gH;
+
+        // Shaded Area
+        ctx.fillStyle = 'rgba(244, 63, 94, 0.35)';
+        ctx.beginPath();
+        ctx.moveTo(padL, padT + gH);
+        ctx.lineTo(px, padT + gH);
+        ctx.lineTo(px, py);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = '#fb7185';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT + gH);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+
+        ctx.fillStyle = '#fda4af';
+        ctx.font = '700 11px Inter';
+        ctx.fillText('Stress (σ)', 8, padT - 6);
+        ctx.fillText('Strain (ε)', padL + gW - 46, h - 10);
+        if (F > 1500) {
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 11px JetBrains Mono';
+          ctx.fillText(`u = ${(u/1000).toFixed(1)} kJ/m³`, padL + (px - padL) * 0.35, padT + gH - (padT + gH - py) * 0.25);
+        }
+
+        // Right: Glowing Wire Storing Energy
+        const wx = w * 0.78;
+        const wireH = 110 + (F / 10000) * 65;
+        const glow = Math.min(1, U / 10);
+
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(wx - 32, 22, 64, 10);
+
+        ctx.save();
+        ctx.shadowColor = '#f43f5e';
+        ctx.shadowBlur = 24 * glow;
+        ctx.strokeStyle = `rgb(255, ${Math.round(210 - glow * 140)}, ${Math.round(210 - glow * 130)})`;
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(wx, 32);
+        ctx.lineTo(wx, 32 + wireH);
+        ctx.stroke();
+        ctx.restore();
+
+        // Hanging load
+        ctx.fillStyle = '#fb923c';
+        ctx.fillRect(wx - 22, 32 + wireH, 44, 24);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 10px JetBrains Mono';
+        ctx.textAlign = 'center';
+        ctx.fillText(U.toFixed(2) + ' J', wx, 32 + wireH + 15);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillText('Stored U', wx, h - 10);
+        ctx.textAlign = 'left';
+      }
+
+      ['sim6Mat', 'sim6F', 'sim6L'].forEach(id => {
+        document.getElementById(id).addEventListener('input', drawSim6);
+      });
+
+      /* -------------------------------------------------------------------
+       * 10. SIMULATION 7: APPLICATIONS (BEAM SAG & MOUNTAIN HEIGHT)
+       * ------------------------------------------------------------------- */
+      let sim7Mode = 'beam';
+
+      function drawSim7Beam() {
+        const res = setupCanvas(document.getElementById('sim7BeamCanvas'));
+        if (!res) return;
+        const { ctx, w, h } = res;
+
+        const W = Number(document.getElementById('sim7W').value) * 1000;
+        const l = Number(document.getElementById('sim7L').value);
+        const b = Number(document.getElementById('sim7B').value) * 0.01;
+        const d = Number(document.getElementById('sim7D').value) * 0.01;
+        const Y = 200e9; // Steel
+
+        document.getElementById('sim7WVal').textContent = W / 1000;
+        document.getElementById('sim7LVal').textContent = l.toFixed(1);
+        document.getElementById('sim7BVal').textContent = Math.round(b * 100);
+        document.getElementById('sim7DVal').textContent = Math.round(d * 100);
+
+        const sag = (W * Math.pow(l, 3)) / (4 * b * Math.pow(d, 3) * Y); // meters
+        const sagMm = sag * 1000;
+        document.getElementById('sim7SagOut').textContent = sagMm.toFixed(2) + ' mm';
+
+        const buckleEl = document.getElementById('sim7BuckleTag');
+        if (d / b > 3.5) {
+          buckleEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
+          buckleEl.textContent = '⚠️ Buckling Risk (Use I-Beam!)';
+        } else if (sagMm > 25) {
+          buckleEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800';
+          buckleEl.textContent = '⚠️ Excessive Sag!';
+        } else {
+          buckleEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800';
+          buckleEl.textContent = '✅ Safe Design';
+        }
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Pillars
+        const leftX = 48, rightX = w - 48;
+        const beamY = h * 0.38;
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(leftX - 18, beamY, 36, h - beamY - 16);
+        ctx.fillRect(rightX - 18, beamY, 36, h - beamY - 16);
+
+        // Visual sag
+        const visSag = Math.min(75, sagMm * 2.5);
+        const beamThick = Math.max(10, d * 55);
+
+        // Reference straight dashed line
+        ctx.strokeStyle = 'rgba(148,163,184,0.4)';
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(leftX, beamY); ctx.lineTo(rightX, beamY); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Curved beam
+        ctx.strokeStyle = sagMm > 25 ? '#fb7185' : '#38bdf8';
+        ctx.lineWidth = beamThick;
+        ctx.lineCap = 'butt';
+        ctx.beginPath();
+        ctx.moveTo(leftX, beamY);
+        ctx.quadraticCurveTo(w / 2, beamY + visSag * 2, rightX, beamY);
+        ctx.stroke();
+
+        // Central Load W
+        const midCurveY = beamY + visSag + beamThick / 2;
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(w / 2 - 26, midCurveY + 12, 52, 28);
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(w / 2, midCurveY); ctx.lineTo(w / 2, midCurveY + 12); ctx.stroke();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 11px JetBrains Mono';
+        ctx.textAlign = 'center';
+        ctx.fillText((W / 1000) + ' kN', w / 2, midCurveY + 30);
+
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '700 12px JetBrains Mono';
+        ctx.fillText(`δ = ${sagMm.toFixed(2)} mm`, w / 2, beamY - 18);
+        ctx.textAlign = 'left';
+      }
+
+      function drawSim7Mtn() {
+        const res = setupCanvas(document.getElementById('sim7MtnCanvas'));
+        if (!res) return;
+        const { ctx, w, h } = res;
+        const g = Number(document.getElementById('sim7G').value);
+        document.getElementById('sim7GVal').textContent = g.toFixed(1);
+
+        // h = 30e7 / (3e3 * g) in meters -> km
+        const hMaxKm = (30e7 / (3e3 * g)) / 1000;
+        document.getElementById('sim7HOut').textContent = hMaxKm.toFixed(1) + ' km';
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Sky gradient
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, '#0f172a');
+        sky.addColorStop(1, '#1e293b');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        const groundY = h - 32;
+        const maxScaleKm = 32; // Scale up to 32 km
+        const pxPerKm = (groundY - 30) / maxScaleKm;
+
+        // Mt Everest Reference Line (8.85 km)
+        const evY = groundY - 8.85 * pxPerKm;
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(20, evY); ctx.lineTo(w - 20, evY); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#7dd3fc';
+        ctx.font = '600 10px Inter';
+        ctx.fillText('Mt. Everest (8.85 km)', 24, evY - 5);
+
+        // Draw Mountain
+        const peakY = Math.max(24, groundY - Math.min(maxScaleKm, hMaxKm) * pxPerKm);
+        const mGrad = ctx.createLinearGradient(0, peakY, 0, groundY);
+        mGrad.addColorStop(0, '#f8fafc');
+        mGrad.addColorStop(0.22, '#94a3b8');
+        mGrad.addColorStop(1, '#475569');
+        ctx.fillStyle = mGrad;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.22, groundY);
+        ctx.lineTo(w * 0.54, peakY);
+        ctx.lineTo(w * 0.86, groundY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Ground
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(0, groundY, w, 32);
+
+        // Height Callout
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '700 13px JetBrains Mono';
+        ctx.textAlign = 'center';
+        ctx.fillText(`h_max = ${hMaxKm.toFixed(1)} km`, w * 0.54, peakY - 10);
+        ctx.textAlign = 'left';
+      }
+
+      ['sim7W', 'sim7L', 'sim7B', 'sim7D'].forEach(id => document.getElementById(id).addEventListener('input', drawSim7Beam));
+      document.getElementById('sim7G').addEventListener('input', drawSim7Mtn);
+
+      document.getElementById('sim7ModeBeam').addEventListener('click', () => {
+        sim7Mode = 'beam';
+        document.getElementById('sim7BeamPanel').classList.remove('hidden');
+        document.getElementById('sim7MtnPanel').classList.add('hidden');
+        document.getElementById('sim7ModeBeam').className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white shadow-sm transition';
+        document.getElementById('sim7ModeMtn').className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        requestAnimationFrame(drawSim7Beam);
+      });
+      document.getElementById('sim7ModeMtn').addEventListener('click', () => {
+        sim7Mode = 'mtn';
+        document.getElementById('sim7BeamPanel').classList.add('hidden');
+        document.getElementById('sim7MtnPanel').classList.remove('hidden');
+        document.getElementById('sim7ModeMtn').className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white shadow-sm transition';
+        document.getElementById('sim7ModeBeam').className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        requestAnimationFrame(drawSim7Mtn);
+      });
+      document.querySelectorAll('.sim7-planet').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('sim7G').value = btn.dataset.g;
+          drawSim7Mtn();
+        });
+      });
+
+      function redrawActiveSim() {
+        if (currentTab === 'tab-moduli') drawSim1();
+        else if (currentTab === 'tab-young') drawSim2();
+        else if (currentTab === 'tab-shear') drawSim3();
+        else if (currentTab === 'tab-bulk') drawSim4();
+        else if (currentTab === 'tab-poisson') drawSim5();
+        else if (currentTab === 'tab-energy') drawSim6();
+        else if (currentTab === 'tab-apps') {
+          if (sim7Mode === 'beam') drawSim7Beam();
+          else drawSim7Mtn();
+        }
+      }
+
+      window.addEventListener('resize', redrawActiveSim);
+
+      /* -------------------------------------------------------------------
+       * 11. PRACTICE QUESTIONS (7 NCERT-ALIGNED PROBLEMS + SOLUTIONS)
+       * ------------------------------------------------------------------- */
+      const practiceQuestions = [
+        {
+          tag: "Young's Modulus • NCERT Ex 8.1",
+          q: "A structural steel rod has a radius of 10 mm and a length of 1.0 m. A 100 kN force stretches it along its length. Calculate (a) stress, (b) elongation, and (c) strain on the rod. (Given Y_steel = 2.0 × 10¹¹ N m⁻²)",
+          sol: `
+            <p><strong>Given:</strong> r = 10 mm = 10⁻² m, L = 1.0 m, F = 100 kN = 10⁵ N, Y = 2.0 × 10¹¹ N m⁻².</p>
+            <p class="mt-2"><strong>(a) Stress:</strong> σ = F / (πr²) = 10⁵ / (3.14 × 10⁻⁴) = <strong>3.18 × 10⁸ N m⁻²</strong></p>
+            <p class="mt-1"><strong>(b) Elongation:</strong> ΔL = (σ · L) / Y = (3.18 × 10⁸ × 1.0) / (2.0 × 10¹¹) = <strong>1.59 × 10⁻³ m = 1.59 mm</strong></p>
+            <p class="mt-1"><strong>(c) Strain:</strong> ε = ΔL / L = 1.59 × 10⁻³ / 1.0 = <strong>1.59 × 10⁻³ (or 0.16%)</strong></p>
+          `
+        },
+        {
+          tag: "Young's Modulus Ratio • NCERT Exercise 8.1",
+          q: "A steel wire of length 4.7 m and cross-sectional area 3.0 × 10⁻⁵ m² stretches by the same amount as a copper wire of length 3.5 m and cross-sectional area 4.0 × 10⁻⁵ m² under a given load. What is the ratio of the Young's modulus of steel to that of copper?",
+          sol: `
+            <p><strong>Formula:</strong> Y = (F · L) / (A · ΔL). Since load F and elongation ΔL are identical for both wires:</p>
+            <p class="mt-2 font-mono">Y_s / Y_c = (L_s / A_s) × (A_c / L_c)</p>
+            <p class="mt-1 font-mono">Y_s / Y_c = (4.7 × 4.0 × 10⁻⁵) / (3.0 × 10⁻⁵ × 3.5) = 18.8 / 10.5 ≈ <strong>1.79 : 1</strong></p>
+          `
+        },
+        {
+          tag: "Shear Modulus • NCERT Exercise 8.6",
+          q: "The edge of an aluminium cube is 10 cm long. One face of the cube is firmly fixed to a vertical wall. A mass of 100 kg is then attached to the opposite face of the cube. The shear modulus of aluminium is 25 GPa. What is the vertical deflection of this face? (Take g = 9.8 m s⁻²)",
+          sol: `
+            <p><strong>Given:</strong> L = 10 cm = 0.1 m, Area A = L² = 0.01 m², F = mg = 100 × 9.8 = 980 N, G = 25 × 10⁹ Pa.</p>
+            <p class="mt-2"><strong>Formula:</strong> G = (F · L) / (A · Δx) ⇒ Δx = (F · L) / (A · G)</p>
+            <p class="mt-1 font-mono">Δx = (980 × 0.1) / (0.01 × 25 × 10⁹) = 98 / (2.5 × 10⁸) = <strong>3.92 × 10⁻⁷ m</strong> (≈ 0.4 μm)</p>
+          `
+        },
+        {
+          tag: "Bulk Modulus • NCERT Ex 8.5",
+          q: "The average depth of the Indian Ocean is about 3000 m. Calculate the fractional compression (ΔV/V) of water at the bottom of the ocean, given that the bulk modulus of water is 2.2 × 10⁹ N m⁻². (Take g = 10 m s⁻², ρ_water = 1000 kg m⁻³)",
+          sol: `
+            <p><strong>Step 1 (Hydraulic Pressure):</strong> p = hρg = 3000 × 1000 × 10 = 3 × 10⁷ N m⁻².</p>
+            <p class="mt-2"><strong>Step 2 (Fractional Compression):</strong> |ΔV / V| = p / B</p>
+            <p class="mt-1 font-mono">|ΔV / V| = (3 × 10⁷) / (2.2 × 10⁹) = <strong>1.36 × 10⁻² (or 1.36%)</strong></p>
+          `
+        },
+        {
+          tag: "Poisson's Ratio",
+          q: "A steel wire of length 2.0 m and diameter 2.0 mm is stretched longitudinally by 1.0 mm. If Poisson's ratio for steel is 0.29, calculate the lateral contraction (Δd) in its diameter.",
+          sol: `
+            <p><strong>Given:</strong> L = 2.0 m = 2000 mm, d = 2.0 mm, ΔL = 1.0 mm, ν = 0.29.</p>
+            <p class="mt-2"><strong>Longitudinal Strain:</strong> ΔL / L = 1.0 / 2000 = 5.0 × 10⁻⁴.</p>
+            <p class="mt-1"><strong>Lateral Strain:</strong> Δd / d = ν × (ΔL / L) = 0.29 × 5.0 × 10⁻⁴ = 1.45 × 10⁻⁴.</p>
+            <p class="mt-1"><strong>Contraction:</strong> Δd = 1.45 × 10⁻⁴ × 2.0 mm = <strong>2.9 × 10⁻⁴ mm</strong> (0.29 μm)</p>
+          `
+        },
+        {
+          tag: "Elastic Potential Energy",
+          q: "A steel wire of length 4.0 m and cross-sectional area 2.0 mm² is stretched by 2.0 mm. Calculate (a) the elastic potential energy per unit volume, and (b) total elastic potential energy stored in the wire. (Y_steel = 2.0 × 10¹¹ N m⁻²)",
+          sol: `
+            <p><strong>Given:</strong> L = 4.0 m, A = 2.0 × 10⁻⁶ m², ΔL = 2.0 × 10⁻³ m, Y = 2.0 × 10¹¹ Pa.</p>
+            <p class="mt-2"><strong>Strain:</strong> ε = ΔL / L = (2.0 × 10⁻³) / 4.0 = 5.0 × 10⁻⁴.</p>
+            <p class="mt-1"><strong>(a) Energy Density:</strong> u = ½ Y ε² = 0.5 × (2.0 × 10¹¹) × (5.0 × 10⁻⁴)² = <strong>2.5 × 10⁴ J m⁻³</strong></p>
+            <p class="mt-1"><strong>(b) Total Energy:</strong> U = u × Volume (A·L) = (2.5 × 10⁴) × (2.0 × 10⁻⁶ × 4.0) = <strong>0.20 J</strong></p>
+          `
+        },
+        {
+          tag: "Applications • Crane Rope & Beam Bending",
+          q: "(a) Why are crane steel ropes made of braided thin wires instead of a single solid rod? (b) Why do bridge girders have an I-shaped cross-section rather than a solid square bar?",
+          sol: `
+            <p><strong>(a) Braided Crane Ropes:</strong> A single solid steel rod of radius ~3 cm (needed for 10-tonne load with 10× safety factor) would be practically rigid and impossible to wind over pulleys. Braiding many thin wires provides <strong>high flexibility, ease of manufacture, and greater strength</strong>.</p>
+            <p class="mt-2"><strong>(b) I-Shaped Girders:</strong> Beam sag is δ = Wl³ / (4bd³Y). Increasing depth d reduces sag dramatically (δ ∝ d⁻³), but a thin deep bar risks sideways <strong>buckling</strong>. An I-section provides large depth + wide load-bearing flanges while removing excess middle material—reducing <strong>weight and cost</strong> without sacrificing strength.</p>
+          `
+        }
+      ];
+
+      const practiceListEl = document.getElementById('practiceList');
+      practiceQuestions.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden';
+        card.innerHTML = `
+          <div class="p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">${item.tag}</span>
+              <span class="text-xs font-mono font-bold text-slate-400">Q${idx + 1}</span>
+            </div>
+            <p class="font-semibold text-slate-900 text-sm sm:text-base leading-relaxed">${item.q}</p>
+            <button class="sol-toggle mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 text-xs font-bold transition" data-open="false">
+              <span>Show Step-by-Step Solution</span> <span>▾</span>
+            </button>
+            <div class="sol-body hidden mt-4 pt-4 border-t border-slate-100 text-sm text-slate-700 bg-emerald-50/50 -mx-5 sm:-mx-6 -mb-5 sm:-mb-6 px-5 sm:px-6 pb-5 sm:pb-6">
+              ${item.sol}
+            </div>
+          </div>
+        `;
+        practiceListEl.appendChild(card);
+      });
+
+      document.querySelectorAll('.sol-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const isOpen = btn.dataset.open === 'true';
+          btn.dataset.open = String(!isOpen);
+          btn.nextElementSibling.classList.toggle('hidden', isOpen);
+          btn.innerHTML = isOpen
+            ? '<span>Show Step-by-Step Solution</span> <span>▾</span>'
+            : '<span>Hide Solution</span> <span>▴</span>';
+        });
+      });
+
+      let allExpanded = false;
+      document.getElementById('toggleAllSolBtn').addEventListener('click', (e) => {
+        allExpanded = !allExpanded;
+        e.target.textContent = allExpanded ? 'Collapse All Solutions' : 'Expand All Solutions';
+        document.querySelectorAll('.sol-toggle').forEach(btn => {
+          btn.dataset.open = String(allExpanded);
+          btn.nextElementSibling.classList.toggle('hidden', !allExpanded);
+          btn.innerHTML = allExpanded
+            ? '<span>Hide Solution</span> <span>▴</span>'
+            : '<span>Show Step-by-Step Solution</span> <span>▾</span>';
+        });
+      });
+
+      /* -------------------------------------------------------------------
+       * 12. GAMIFIED QUIZ ARENA (10 NCERT-ALIGNED QUESTIONS)
+       * ------------------------------------------------------------------- */
+      const quizData = [
+        {
+          topic: "Elastic Moduli",
+          q: "Which of the following statements is TRUE according to Physics (NCERT)?",
+          options: [
+            "Rubber is more elastic than steel because it stretches more",
+            "Steel is more elastic than rubber because it has a larger Young's modulus",
+            "Elastic modulus has no units or dimensions",
+            "Hooke's law is strictly obeyed by elastomers like rubber"
+          ],
+          ans: 1,
+          exp: "Steel resists deformation far better than rubber (Y_steel ≫ Y_rubber), making steel much more elastic in Physics!"
+        },
+        {
+          topic: "Young's Modulus",
+          q: "A wire suspended from a ceiling is stretched by a weight F hanging at its lower end. The tension at any cross-section of the wire is:",
+          options: ["2F", "F / 2", "F", "Zero"],
+          ans: 2,
+          exp: "NCERT Point to Ponder #1: Although the ceiling pulls up with F and the weight pulls down with F, the internal tension at any cross-section is just F (not 2F)."
+        },
+        {
+          topic: "Shear Modulus",
+          q: "For most metals, the Shear Modulus (G) is approximately related to Young's Modulus (Y) by:",
+          options: ["G ≈ 3Y", "G ≈ Y / 3", "G ≈ Y", "G ≈ Y / 10"],
+          ans: 1,
+          exp: "NCERT Section 8.5.2 explicitly notes that shear modulus is generally less than Young's modulus, with G ≈ Y/3 for most materials."
+        },
+        {
+          topic: "Shear Modulus",
+          q: "The stretching of a coiled helical spring is primarily determined by its:",
+          options: ["Young's modulus", "Bulk modulus", "Shear modulus", "Compressibility"],
+          ans: 2,
+          exp: "NCERT Exercise 8.4(b): Pulling a helical spring causes twisting (torsion) of the wire, which is governed by the Shear Modulus (G)."
+        },
+        {
+          topic: "Bulk Modulus",
+          q: "Which elastic modulus is applicable to ALL three states of matter (solids, liquids, and gases)?",
+          options: ["Young's Modulus", "Shear Modulus", "Bulk Modulus", "Poisson's Ratio"],
+          ans: 2,
+          exp: "Only Bulk Modulus (B = −p / (ΔV/V)) applies to solids, liquids, and gases. Young's and Shear moduli apply only to solids."
+        },
+        {
+          topic: "Bulk Modulus",
+          q: "Why does the formula for Bulk Modulus B = −p / (ΔV/V) contain a negative sign?",
+          options: [
+            "Because pressure is always negative",
+            "Because an increase in pressure causes a decrease in volume, making B positive",
+            "Because liquids expand under pressure",
+            "Because compressibility is negative"
+          ],
+          ans: 1,
+          exp: "When pressure p increases (+), volume decreases (−ΔV). The minus sign ensures Bulk Modulus B is always a positive quantity."
+        },
+        {
+          topic: "Poisson's Ratio",
+          q: "What are the SI unit and typical value of Poisson's ratio for steel?",
+          options: [
+            "Pascal (Pa); 0.28 – 0.30",
+            "Dimensionless (no unit); 0.28 – 0.30",
+            "m⁻¹; 0.33",
+            "Dimensionless (no unit); 2.0 × 10¹¹"
+          ],
+          ans: 1,
+          exp: "Poisson's ratio is a ratio of lateral strain to longitudinal strain, so it is a pure dimensionless number. For steel, it is 0.28 – 0.30."
+        },
+        {
+          topic: "Elastic Potential Energy",
+          q: "The elastic potential energy stored per unit volume (energy density u) of a stretched wire within the elastic limit is:",
+          options: ["σ × ε", "½ × σ × ε", "2 × σ × ε", "σ / ε"],
+          ans: 1,
+          exp: "Energy density u = ½ × stress × strain = ½ σε, which geometrically equals the area of the triangle under the linear stress-strain graph."
+        },
+        {
+          topic: "Applications",
+          q: "In the beam sagging formula δ = Wl³ / (4bd³Y), which dimension is MOST effective to increase in order to minimize bending?",
+          options: ["Length l", "Breadth b", "Depth d", "Weight W"],
+          ans: 2,
+          exp: "Since δ is inversely proportional to d³ (compared to b⁻¹), increasing the depth d drastically reduces sagging—leading to I-shaped girders!"
+        },
+        {
+          topic: "Applications",
+          q: "Based on the elastic shear limit of rocks (~30 × 10⁷ N m⁻²), what is the approximate maximum height of a mountain on Earth?",
+          options: ["1 km", "5 km", "10 km", "50 km"],
+          ans: 2,
+          exp: "Equating hρg = 30 × 10⁷ Pa with ρ = 3 × 10³ kg m⁻³ and g = 10 m s⁻² gives h = 10 km, just above Mt. Everest!"
+        }
+      ];
+
+      let qIndex = 0, qScore = 0, qStreak = 0, qBestStreak = 0, qCorrectCount = 0, qAnswered = false;
+
+      function renderQuizQuestion() {
+        const item = quizData[qIndex];
+        qAnswered = false;
+        document.getElementById('quizProgressText').textContent = `Question ${qIndex + 1} of ${quizData.length}`;
+        document.getElementById('quizTopicBadge').textContent = item.topic;
+        document.getElementById('quizProgressBar').style.width = `${((qIndex + 1) / quizData.length) * 100}%`;
+        document.getElementById('quizQuestionText').textContent = item.q;
+        document.getElementById('quizFeedback').classList.add('hidden');
+        document.getElementById('quizNextBtn').classList.add('hidden');
+
+        const optsEl = document.getElementById('quizOptions');
+        optsEl.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        item.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'quiz-opt text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 transition flex items-start gap-3 font-medium text-sm text-slate-800';
+          btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-mono font-bold text-xs flex items-center justify-center shrink-0">${letters[i]}</span><span>${opt}</span>`;
+          btn.addEventListener('click', () => handleQuizAnswer(i, btn));
+          optsEl.appendChild(btn);
+        });
+      }
+
+      function handleQuizAnswer(choiceIdx, clickedBtn) {
+        if (qAnswered) return;
+        qAnswered = true;
+        const item = quizData[qIndex];
+        const allBtns = document.querySelectorAll('.quiz-opt');
+        const fb = document.getElementById('quizFeedback');
+
+        allBtns.forEach((b, idx) => {
+          b.disabled = true;
+          if (idx === item.ans) {
+            b.className = 'quiz-opt text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 flex items-start gap-3 font-semibold text-sm text-emerald-950';
+          } else if (idx === choiceIdx && idx !== item.ans) {
+            b.className = 'quiz-opt text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 flex items-start gap-3 font-semibold text-sm text-rose-950';
+          } else {
+            b.className = 'quiz-opt text-left p-4 rounded-2xl border-2 border-slate-100 bg-slate-50 opacity-60 flex items-start gap-3 font-medium text-sm text-slate-500';
+          }
+        });
+
+        if (choiceIdx === item.ans) {
+          qCorrectCount++;
+          qStreak++;
+          if (qStreak > qBestStreak) qBestStreak = qStreak;
+          const pts = 100 + (qStreak > 1 ? (qStreak - 1) * 20 : 0);
+          qScore += pts;
+          playCorrectSound();
+          fb.className = 'mt-5 p-4 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-sm leading-relaxed';
+          const streakBadge = qStreak > 1 ? (' • ' + qStreak + '× Streak Bonus!') : '';
+          fb.innerHTML = '<strong>✅ Correct! (+' + pts + ' pts' + streakBadge + ')</strong><br/>' + item.exp;
+        } else {
+          qStreak = 0;
+          playWrongSound();
+          fb.className = 'mt-5 p-4 rounded-2xl border border-rose-200 bg-rose-50 text-rose-950 text-sm leading-relaxed';
+          fb.innerHTML = `<strong>❌ Not quite!</strong><br/>${item.exp}`;
+        }
+
+        document.getElementById('quizScore').textContent = qScore;
+        document.getElementById('quizStreak').textContent = qStreak;
+        fb.classList.remove('hidden');
+
+        const nextBtn = document.getElementById('quizNextBtn');
+        nextBtn.textContent = qIndex === quizData.length - 1 ? 'View Final Rank 🏆' : 'Next Question →';
+        nextBtn.classList.remove('hidden');
+      }
+
+      document.getElementById('quizNextBtn').addEventListener('click', () => {
+        if (qIndex < quizData.length - 1) {
+          qIndex++;
+          renderQuizQuestion();
+        } else {
+          showQuizResults();
+        }
+      });
+
+      function showQuizResults() {
+        document.getElementById('quizQuestionArea').classList.add('hidden');
+        document.getElementById('quizResultArea').classList.remove('hidden');
+        document.getElementById('resCorrect').textContent = `${qCorrectCount}/${quizData.length}`;
+        document.getElementById('resScore').textContent = qScore;
+        document.getElementById('resBestStreak').textContent = qBestStreak;
+
+        let rank = 'Elastic Explorer 🌱', emoji = '📘';
+        if (qCorrectCount >= 9) { rank = 'Young’s Modulus Legend! 🏆'; emoji = '🏆'; }
+        else if (qCorrectCount >= 7) { rank = 'Structural Engineer Pro! 🚀'; emoji = '🥇'; }
+        else if (qCorrectCount >= 5) { rank = 'Rigidity Ranger! ⚡'; emoji = '🎖️'; }
+
+        document.getElementById('quizTrophyEmoji').textContent = emoji;
+        document.getElementById('quizRankTitle').textContent = rank;
+        document.getElementById('quizSummaryText').textContent =
+          `You mastered ${qCorrectCount} out of ${quizData.length} NCERT Chapter 8 concepts with a best streak of ${qBestStreak}!`;
+        playCorrectSound();
+      }
+
+      document.getElementById('quizRestartBtn').addEventListener('click', () => {
+        qIndex = 0; qScore = 0; qStreak = 0; qBestStreak = 0; qCorrectCount = 0;
+        document.getElementById('quizScore').textContent = '0';
+        document.getElementById('quizStreak').textContent = '0';
+        document.getElementById('quizResultArea').classList.add('hidden');
+        document.getElementById('quizQuestionArea').classList.remove('hidden');
+        renderQuizQuestion();
+      });
+
+      /* -------------------------------------------------------------------
+       * 13. INITIALIZE ON LOAD
+       * ------------------------------------------------------------------- */
+      function initApp() {
+        try {
+          drawSim1();
+          renderQuizQuestion();
+        } catch (err) {
+          console.error('Initialization error:', err);
+        }
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        requestAnimationFrame(initApp);
+      } else {
+        window.addEventListener('DOMContentLoaded', initApp);
+      }
+      window.addEventListener('load', redrawActiveSim);
+    })();
+  </script>
+</body>
+</html>
